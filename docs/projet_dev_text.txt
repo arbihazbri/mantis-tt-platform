@@ -1,0 +1,7142 @@
+République Tunisienne
+
+Ministère de l’Enseignement Supérieur
+et de la Recherche Scientifique
+
+École Supérieur Privée d’ingénierie et de technologie
+
+TEK-UP
+
+Rapport de Projet de Développement
+
+Présenté en vue de l’obtention de la
+
+Formation d’Ingénieur en Sciences du Numérique
+
+Spécialité : Génie Logicielle et Système d’Information
+
+Conception et développement d’une
+plateforme moderne de gestion du cycle
+de vie des tickets logiciels
+
+Réalisé par
+
+Arbi Hazbri
+
+Encadrant professionnel : Mr Hamdi Moez
+
+TEKUP
+
+éAnnée Universitaire : 2025/2026
+
+1
+
+Table des matières
+
+Introduction générale
+
+1
+
+Chapitre 2 : Cahier des charges de Mantis TT
+
+2.5.1
+
+Identification des parties prenantes
+
+2.1
+2.2 Présentation générale du projet
+
+3
+3
+Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3
+. . . . . . . . . . . . . . . . . . . . . . . . . . .
+3
+2.2.1 Contexte du projet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3
+2.2.2 Problématique . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4
+2.2.3 Vision du projet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4
+2.2.4 Objectif général . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.2.5 Objectifs spécifiques
+5
+2.3 Vision fonctionnelle de la solution . . . . . . . . . . . . . . . . . . . . . . . . . .
+5
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.4 Périmètre général du projet
+5
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.5 Parties prenantes du projet
+5
+. . . . . . . . . . . . . . . . . . . . .
+6
+2.6 Acteurs du système . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6
+2.6.1 Utilisateur standard . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6
+2.6.2 Reporter . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6
+Intervenant technique . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.6.3
+7
+2.6.4 Responsable de projet
+. . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7
+2.6.5 Administrateur fonctionnel . . . . . . . . . . . . . . . . . . . . . . . . . .
+7
+. . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.6.6 Administrateur système
+8
+2.6.7 Administrateur de sécurité . . . . . . . . . . . . . . . . . . . . . . . . . .
+8
+2.6.8 Équipe DevOps . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+8
+2.7 Matrice des responsabilités . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9
+2.8 Modèle d’autorisation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9
+2.9 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9
+2.10 Besoins fonctionnels . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9
+2.10.1 Authentification et gestion des sessions . . . . . . . . . . . . . . . . . . .
+2.10.2 Gestion des comptes utilisateurs . . . . . . . . . . . . . . . . . . . . . . .
+11
+2.10.3 Gestion des rôles et des permissions . . . . . . . . . . . . . . . . . . . . . 12
+2.10.4 Gestion des projets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+2.10.5 Gestion des catégories
+15
+2.10.6 Gestion des versions et des releases . . . . . . . . . . . . . . . . . . . . .
+2.11 Conclusion de la gestion des projets . . . . . . . . . . . . . . . . . . . . . . . . . 15
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+. . . . . . . . . . . . . . . . . . . . 17
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+. . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+19
+. . . . . . . . . . . . . . . . . . . . . . . . . . 20
+
+2.11.1 Gestion des tickets
+2.11.2 Consultation et recherche des tickets
+2.11.3 Affectation des tickets
+2.11.4 Modification des tickets
+2.11.5 Résolution et clôture des tickets . . . . . . . . . . . . . . . . . . . . . . .
+2.11.6 Gestion des pièces jointes
+
+i
+
+Table des matières
+
+Table des matières
+
+2.11.7 Gestion des relations entre tickets . . . . . . . . . . . . . . . . . . . . . . 20
+2.12 Conclusion de la gestion des tickets . . . . . . . . . . . . . . . . . . . . . . . . . 20
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+2.12.1 Gestion des workflows
+2.12.2 Gestion des validations . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+22
+2.12.3 Gestion des niveaux de service . . . . . . . . . . . . . . . . . . . . . . . . 22
+. . . . . . . . . . . . . . . . . . . . . . . . . 23
+2.12.4 Workflow standard proposé
+. . . . . . . . . . . . . . . . . . . . . . . 23
+2.13 Conclusion de la gestion des workflows
+2.13.1 Collaboration et communication . . . . . . . . . . . . . . . . . . . . . . . 24
+2.13.2 Gestion des notifications . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+2.13.3 Suivi des activités . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+26
+2.14 Conclusion de la collaboration et des notifications . . . . . . . . . . . . . . . . .
+26
+2.14.1 Tableaux de bord . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+2.14.2 Rapports
+2.14.3 Indicateurs de performance . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+. . . . . . . . . . . . . . . . . . . . . . . . . . 29
+2.14.4 Visualisation des données
+29
+2.15.1 Administration du système . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+2.15.2 Audit et traçabilité . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+. . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+2.15.3 Gestion des sauvegardes
+. . . . . . . . . . . . . . . . . . . 31
+2.15.4 Intégration avec des systèmes externes
+32
+
+2.15 Conclusion des tableaux de bord et du reporting . . . . . . . . . . . . . . . . . .
+
+. . . . . . . . . . . . . . . . . . . . . . . . . .
+
+2.16 Synthèse des besoins fonctionnels
+
+3 Exigences non fonctionnelles
+
+3.1 Sécurité . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+33
+33
+3.1.1 RNF-SEC-001 – Authentification sécurisée . . . . . . . . . . . . . . . . . 33
+3.1.2 RNF-SEC-002 – Contrôle des autorisations . . . . . . . . . . . . . . . . . 33
+3.1.3 RNF-SEC-003 – Sécurisation des communications . . . . . . . . . . . . . 33
+. . . . . . 34
+3.1.4 RNF-SEC-004 – Protection contre les vulnérabilités courantes
+3.2 Performance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+3.2.1 RNF-PERF-001 – Temps de réponse . . . . . . . . . . . . . . . . . . . .
+34
+3.2.2 RNF-PERF-002 – Optimisation des traitements . . . . . . . . . . . . . . 34
+. . . . . . . . . . . . . . . . . 34
+3.2.3 RNF-PERF-003 – Pagination des données
+3.3 Disponibilité . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+35
+3.3.1 RNF-DISP-001 – Disponibilité . . . . . . . . . . . . . . . . . . . . . . . .
+3.3.2 RNF-DISP-002 – Gestion des erreurs . . . . . . . . . . . . . . . . . . . . 35
+3.4 Scalabilité . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+3.4.1 RNF-SCAL-001 – Évolution du nombre d’utilisateurs . . . . . . . . . . . 35
+35
+3.4.2 RNF-SCAL-002 – Déploiement distribué . . . . . . . . . . . . . . . . . .
+3.5 Maintenabilité . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+35
+3.5.1 RNF-MAINT-001 – Modularité . . . . . . . . . . . . . . . . . . . . . . .
+36
+. . . . . . . . . . . . . . . . . . . .
+3.5.2 RNF-MAINT-002 – Qualité du code
+3.5.3 RNF-MAINT-003 – Documentation technique . . . . . . . . . . . . . . . 36
+3.6 Déploiement . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+3.6.1 RNF-DEP-001 – Conteneurisation . . . . . . . . . . . . . . . . . . . . . . 36
+3.6.2 RNF-DEP-002 – Orchestration des conteneurs . . . . . . . . . . . . . . . 36
+3.7 Expérience utilisateur . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+3.7.1 RNF-UX-001 – Ergonomie . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+37
+3.7.2 RNF-UX-002 – Adaptation aux écrans
+3.7.3 RNF-UX-003 – Accessibilité . . . . . . . . . . . . . . . . . . . . . . . . . 37
+37
+
+3.8 Compatibilité . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+. . . . . . . . . . . . . . . . . . .
+
+ii
+
+Table des matières
+
+Table des matières
+
+3.8.1 RNF-COMPAT-001 – Compatibilité des navigateurs . . . . . . . . . . . . 37
+
+Conclusion du cahier des charges
+
+38
+
+4 Matrice de traçabilité des exigences
+
+4.1 Priorisation des exigences
+
+39
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+
+5 Périmètre du projet
+
+43
+5.1 Fonctionnalités incluses dans le périmètre initial
+43
+5.2 Fonctionnalités prévues pour les évolutions futures . . . . . . . . . . . . . . . . . 43
+5.3 Éléments hors périmètre . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+44
+5.4 Vision d’évolution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+5.5 Conclusion du périmètre . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+
+. . . . . . . . . . . . . . . . . .
+
+6 Architecture générale de la solution
+
+45
+6.1 Vue générale de l’architecture . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+6.2 Architecture en couches
+46
+6.2.1 Couche présentation . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.2.2 Couche API . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+46
+6.2.3 Couche métier . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+6.2.4 Couche d’accès aux données . . . . . . . . . . . . . . . . . . . . . . . . . 47
+6.3 Organisation logique du backend . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+6.4 Architecture de sécurité
+49
+6.5 Architecture de déploiement . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+7 Modèle conceptuel de la solution
+
+7.1 Entités principales
+
+50
+50
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+50
+7.1.1 Utilisateur . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7.1.2 Rôle . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+50
+7.1.3 Projet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 50
+7.1.4 Ticket . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 50
+50
+7.1.5 Commentaire . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+51
+7.1.6 Historique . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+51
+7.1.7 Notification . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7.2 Diagramme de classes métier . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+7.2.1 Relation entre utilisateurs et rôles . . . . . . . . . . . . . . . . . . . . . . 51
+. . . . . . . . . . . . . . . . . . . . 51
+7.2.2 Relation entre utilisateurs et projets
+52
+7.2.3 Relation entre projets et tickets . . . . . . . . . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . . . . .
+7.2.4 Relation entre tickets et commentaires
+52
+. . . . . . . . . . . . . . . . . . . . . 52
+7.2.5 Relation entre tickets et historique
+
+8 Conception de la base de données
+
+53
+8.1 Principes de conception . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 53
+8.2 Cycle de vie d’un ticket . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 53
+8.2.1 États principaux du ticket . . . . . . . . . . . . . . . . . . . . . . . . . . 53
+8.3 Modèle logique de données . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 54
+8.4 Tables principales . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+55
+8.5 Table des utilisateurs : users . . . . . . . . . . . . . . . . . . . . . . . . . . . . 55
+55
+8.6 Table des rôles : roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+8.7 Table d’association utilisateur-rôle : user_roles . . . . . . . . . . . . . . . . . .
+56
+8.8 Table des projets : projects . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 56
+
+iii
+
+Table des matières
+
+Table des matières
+
+8.9 Table des membres du projet : project_members . . . . . . . . . . . . . . . . . 56
+8.10 Table des tickets : tickets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+57
+8.11 Table des commentaires : comments . . . . . . . . . . . . . . . . . . . . . . . . . 57
+8.12 Table de l’historique : ticket_history . . . . . . . . . . . . . . . . . . . . . . . 57
+8.13 Table des pièces jointes : attachments . . . . . . . . . . . . . . . . . . . . . . . 58
+8.14 Table des notifications : notifications . . . . . . . . . . . . . . . . . . . . . . 58
+8.15 Diagramme du modèle logique de données
+. . . . . . . . . . . . . . . . . . . . . 58
+8.16 Relations entre les tables . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 59
+59
+8.17 Contraintes et règles d’intégrité . . . . . . . . . . . . . . . . . . . . . . . . . . .
+8.17.1 Clés primaires . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 59
+8.17.2 Clés étrangères
+60
+8.17.3 Contraintes d’unicité . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 60
+8.17.4 Contraintes de validité . . . . . . . . . . . . . . . . . . . . . . . . . . . . 61
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 61
+8.18.1 Règles relatives aux utilisateurs . . . . . . . . . . . . . . . . . . . . . . . 61
+8.18.2 Règles relatives aux projets
+. . . . . . . . . . . . . . . . . . . . . . . . . 61
+8.18.3 Règles relatives aux tickets . . . . . . . . . . . . . . . . . . . . . . . . . . 61
+8.19 Règles de transition des tickets
+. . . . . . . . . . . . . . . . . . . . . . . . . . . 61
+8.20 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 62
+
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+8.18 Règles métier
+
+9 Spécification des besoins fonctionnels
+
+63
+Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 63
+Identification des acteurs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 63
+
+9.1
+9.2
+
+10 Spécification des besoins fonctionnels
+
+64
+10.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 64
+10.2 Identification des acteurs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+64
+10.3 Besoins fonctionnels . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 64
+10.3.1 Gestion des utilisateurs . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+65
+10.3.2 Gestion des projets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 65
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 66
+10.3.3 Gestion des tickets
+66
+10.3.4 Collaboration autour des tickets . . . . . . . . . . . . . . . . . . . . . . .
+67
+10.3.5 Notifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+67
+. . . . . . . . . . . . . . . . . . . . . . . . . .
+10.4 Synthèse des besoins fonctionnels
+10.5 Diagramme de cas d’utilisation global . . . . . . . . . . . . . . . . . . . . . . . .
+67
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 69
+10.6 Gestion des tickets
+71
+10.6.1 UC-01 : Créer un ticket . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . . . . . . . . . . . 72
+10.6.2 UC-02 : Consulter un ticket
+10.6.3 UC-03 : Modifier un ticket . . . . . . . . . . . . . . . . . . . . . . . . . . 72
+10.6.4 UC-04 : Affecter un ticket
+73
+. . . . . . . . . . . . . . . . . . . . . . . . . 74
+10.6.5 UC-05 : Résoudre un ticket
+10.6.6 UC-06 : Clôturer un ticket . . . . . . . . . . . . . . . . . . . . . . . . . .
+75
+. . . . . . . . . . . . . . . . . . . . . . . . . . 75
+10.6.7 UC-07 : Rouvrir un ticket
+76
+10.6.8 UC-08 : Consulter l’historique d’un ticket . . . . . . . . . . . . . . . . . .
+10.7 Gestion des utilisateurs et des rôles . . . . . . . . . . . . . . . . . . . . . . . . . 76
+10.7.1 UC-09 : Créer un utilisateur . . . . . . . . . . . . . . . . . . . . . . . . . 77
+78
+10.7.2 UC-10 : Modifier un utilisateur
+79
+10.7.3 UC-11 : Désactiver un utilisateur
+79
+10.7.4 UC-12 : Attribuer un rôle
+10.8 Authentification et autorisation . . . . . . . . . . . . . . . . . . . . . . . . . . . 80
+
+. . . . . . . . . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . . . . . . . . . . . .
+
+. . . . . . . . . . . . . . . . . . . . . . . . . .
+
+iv
+
+Table des matières
+
+Table des matières
+
+10.10Collaboration autour des tickets . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+10.11Exigences non fonctionnelles . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+10.8.1 UC-13 : S’authentifier
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . 80
+10.8.2 UC-14 : Se déconnecter . . . . . . . . . . . . . . . . . . . . . . . . . . . . 81
+10.8.3 UC-15 : Vérifier les permissions . . . . . . . . . . . . . . . . . . . . . . . 81
+10.8.4 Règles de sécurité . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 82
+10.9 Gestion des projets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 82
+. . . . . . . . . . . . . . . . . . . . . . . . . . . 83
+10.9.1 UC-16 : Créer un projet
+10.9.2 UC-17 : Modifier un projet . . . . . . . . . . . . . . . . . . . . . . . . . . 84
+10.9.3 UC-18 : Gérer les membres d’un projet . . . . . . . . . . . . . . . . . . . 84
+10.9.4 UC-19 : Archiver un projet . . . . . . . . . . . . . . . . . . . . . . . . . . 85
+85
+10.10.1 UC-20 : Ajouter un commentaire . . . . . . . . . . . . . . . . . . . . . . 86
+10.10.2 UC-21 : Ajouter une pièce jointe . . . . . . . . . . . . . . . . . . . . . . . 87
+. . . . . . . . . . . . . . . . . . . . . 88
+10.10.3 UC-22 : Consulter les notifications
+88
+10.11.1 Sécurité . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 88
+10.11.2 Performance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 89
+10.11.3 Disponibilité . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 89
+10.11.4 Maintenabilité . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+89
+10.11.5 Évolutivité . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 89
+90
+10.11.6 Traçabilité . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+10.11.7 Déploiement et infrastructure . . . . . . . . . . . . . . . . . . . . . . . . 90
+10.11.8 Compatibilité . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 90
+10.12Matrice de traçabilité des exigences . . . . . . . . . . . . . . . . . . . . . . . . . 91
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 92
+10.13Priorisation des exigences
+10.14Périmètre du projet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 93
+10.14.1 Fonctionnalités incluses . . . . . . . . . . . . . . . . . . . . . . . . . . . . 93
+. . . . . . . . . . . . . . . . . . . . 93
+10.14.2 Fonctionnalités hors périmètre initial
+10.15Critères d’acceptation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 93
+10.15.1 Validation des exigences non fonctionnelles . . . . . . . . . . . . . . . . . 94
+10.16Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 94
+
+11 Conception technique
+
+11.4 Architecture en couches
+
+11.2.1 Architecture en couches
+
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+96
+11.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 96
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 96
+11.2 Architecture logique
+. . . . . . . . . . . . . . . . . . . . . . . . . . . 96
+11.3 Choix technologiques . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 97
+11.3.1 Principaux composants de la solution . . . . . . . . . . . . . . . . . . . . 98
+11.3.2 Description de l’architecture logique . . . . . . . . . . . . . . . . . . . . . 99
+99
+11.4.1 Couche de présentation . . . . . . . . . . . . . . . . . . . . . . . . . . . . 99
+11.4.2 Couche de contrôle . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 100
+11.4.3 Couche métier . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 100
+11.4.4 Couche d’accès aux données . . . . . . . . . . . . . . . . . . . . . . . . . 100
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . 101
+11.4.5 Couche de persistance
+11.5 Structure logique du backend . . . . . . . . . . . . . . . . . . . . . . . . . . . . 103
+11.6 Choix technologiques . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 103
+11.6.1 Backend : Spring Boot . . . . . . . . . . . . . . . . . . . . . . . . . . . . 103
+11.6.2 Frontend : Angular . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 104
+11.6.3 Base de données : PostgreSQL . . . . . . . . . . . . . . . . . . . . . . . . 104
+11.6.4 Sécurité : Spring Security . . . . . . . . . . . . . . . . . . . . . . . . . . 104
+
+v
+
+Table des matières
+
+Table des matières
+
+11.8.1 Description du diagramme de composants
+
+11.6.5 Accès aux données : Spring Data JPA . . . . . . . . . . . . . . . . . . . . 104
+11.6.6 Conteneurisation : Docker . . . . . . . . . . . . . . . . . . . . . . . . . . 105
+11.6.7 Orchestration : Kubernetes . . . . . . . . . . . . . . . . . . . . . . . . . . 105
+11.7 Synthèse des choix technologiques . . . . . . . . . . . . . . . . . . . . . . . . . . 105
+11.8 Diagramme de composants . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 105
+. . . . . . . . . . . . . . . . . 106
+11.9 Diagramme de déploiement . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 106
+. . . . . . . . . . . . . . . . . . . . . . . . . 107
+. . . . . . . . . . . . . . . . . . . . . 109
+. . . . . . . . . . . . . . . . . . . . . . . . . 109
+11.11.1 Description de l’architecture Kubernetes . . . . . . . . . . . . . . . . . . 111
+11.12Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 111
+
+11.9.1 Description du déploiement
+11.10Évolution vers une architecture orchestrée
+11.11Architecture cible avec Kubernetes
+
+Conclusion Générale
+
+112
+
+vi
+
+Table des figures
+
+6.1 Architecture générale de Mantis TT . . . . . . . . . . . . . . . . . . . . . . . . . 46
+6.2 Architecture de sécurité basée sur JWT . . . . . . . . . . . . . . . . . . . . . . . 48
+
+7.1 Diagramme de classes métier de Mantis TT . . . . . . . . . . . . . . . . . . . . 51
+
+8.1 Cycle de vie d’un ticket dans Mantis TT . . . . . . . . . . . . . . . . . . . . . . 54
+59
+8.2 Modèle logique de données de Mantis TT . . . . . . . . . . . . . . . . . . . . . .
+
+10.1 Diagramme de cas d’utilisation global de Mantis TT . . . . . . . . . . . . . . . . 68
+10.2 Diagramme de cas d’utilisation de la gestion des tickets . . . . . . . . . . . . . . 70
+10.3 Diagramme de cas d’utilisation de la gestion des utilisateurs et des rôles . . . . . 77
+10.4 Diagramme de cas d’utilisation de l’authentification et de l’autorisation . . . . . 80
+10.5 Diagramme de cas d’utilisation de la gestion des projets . . . . . . . . . . . . . . 83
+86
+10.6 Diagramme de cas d’utilisation de la collaboration autour des tickets
+
+. . . . . .
+
+11.1 Architecture logique de la plateforme Mantis TT . . . . . . . . . . . . . . . . . .
+99
+11.2 Architecture en couches de la plateforme Mantis TT . . . . . . . . . . . . . . . . 102
+11.3 Diagramme de composants de la plateforme Mantis TT . . . . . . . . . . . . . . 106
+11.4 Diagramme de déploiement de la plateforme Mantis TT . . . . . . . . . . . . . . 108
+. . . . . . . . . . . . . . 110
+11.5 Architecture cible de Mantis TT basée sur Kubernetes
+
+vii
+
+Introduction générale
+
+Dans un monde où la compétitivité et l’innovation technologique jouent un rôle clé,
+l’apprentissage en ligne fait face à des défis complexes liés à l’engagement des apprenants et à
+la gestion efficace des formations. Ces défis incluent un manque d’interactivité, des
+plateformes statiques, ainsi qu’une difficulté à suivre la progression des étudiants. Ces
+limitations impactent directement l’efficacité des formations et la motivation des apprenants.
+
+Dans ce contexte, notre projet a été conçu dans le but de développer une plateforme
+e-learning gamifiée et intelligente. Cette solution vise à rendre l’apprentissage plus interactif
+et stimulant grâce à l’intégration de la gamification et de l’intelligence artificielle. Pour
+atteindre ces objectifs, nous avons adopté une approche méthodique basée sur la méthodologie
+Agile, en particulier le cadre Scrum, garantissant flexibilité et collaboration tout au long du
+projet. Nous avons ainsi conçu un système robuste, capable de répondre aux besoins actuels
+tout en anticipant les évolutions futures.
+
+Ce rapport est structuré de manière à présenter chaque étape de notre projet, depuis l’analyse
+des besoins jusqu’à la réalisation technique, en passant par la planification. Il se conclut par
+une évaluation des résultats obtenus ainsi que par des perspectives d’amélioration. Ce projet
+constitue non seulement une réponse pratique aux problématiques identifiées, mais reflète
+également une démarche tournée vers l’innovation et la transformation digitale du secteur de
+l’éducation.
+
+1
+
+chapitre 1
+
+2
+
+Chapitre 2
+
+2.1
+
+Introduction
+
+La transformation numérique des organisations nécessite aujourd’hui des outils capables de
+centraliser, de structurer et d’automatiser la gestion des incidents, des anomalies et des
+demandes techniques.
+Dans le cadre de ce projet, l’étude approfondie de MantisBT 2.27.3 a permis d’analyser ses
+fonctionnalités, son architecture, son modèle de données ainsi que ses mécanismes de gestion
+des tickets.
+Cette analyse a également permis d’identifier plusieurs limites liées à l’évolution des besoins
+des organisations modernes, notamment en matière d’intégration, de sécurité, de
+collaboration, d’automatisation et de pratiques DevOps.
+Le présent cahier des charges définit les besoins et les exigences de la solution proposée,
+appelée Mantis TT.
+Il constitue la référence fonctionnelle et technique du projet et servira de base aux phases de
+conception, de développement, de déploiement et de validation de la solution.
+
+2.2 Présentation générale du projet
+
+2.2.1 Contexte du projet
+
+Tunisie Telecom utilise des outils de gestion permettant de suivre les anomalies, les incidents
+et les demandes formulées par les utilisateurs et les équipes techniques.
+Dans ce contexte, la gestion efficace des tickets constitue un élément essentiel pour assurer la
+traçabilité des demandes, la coordination entre les équipes et le suivi de la résolution des
+problèmes.
+L’analyse de MantisBT 2.27.3 a montré que la solution dispose d’une base fonctionnelle solide
+pour la gestion des anomalies. Cependant, l’évolution des exigences techniques et
+organisationnelles impose aujourd’hui une solution plus moderne, plus flexible et mieux
+intégrée à l’écosystème informatique de l’entreprise.
+Le projet Mantis TT vise ainsi à concevoir une nouvelle plateforme de gestion des tickets
+inspirée des fonctionnalités pertinentes de MantisBT tout en proposant une architecture
+moderne et des mécanismes avancés d’intégration, d’automatisation et de supervision.
+
+2.2.2 Problématique
+
+Malgré ses fonctionnalités de gestion des anomalies, MantisBT présente certaines limites
+lorsqu’il est utilisé dans un environnement moderne et fortement intégré.
+Les principales problématiques identifiées sont les suivantes :
+
+— une architecture historique difficile à faire évoluer rapidement ;
+
+— des possibilités d’intégration limitées avec les outils modernes ;
+
+3
+
+Chapitre 2
+
+2.2. Présentation générale du projet
+
+— une expérience utilisateur pouvant être améliorée ;
+
+— des mécanismes de personnalisation limités ;
+
+— des possibilités limitées d’automatisation des processus ;
+
+— une intégration limitée avec les pratiques DevOps modernes ;
+
+— des possibilités d’analyse et de visualisation des données pouvant être renforcées ;
+
+— des mécanismes avancés de sécurité et de gouvernance à moderniser.
+
+Ces limites justifient la conception d’une nouvelle solution capable de répondre aux besoins
+actuels et futurs de l’organisation.
+
+2.2.3 Vision du projet
+
+Mantis TT a pour vision de devenir une plateforme moderne, centralisée et évolutive
+permettant de gérer l’ensemble du cycle de vie des tickets techniques et opérationnels.
+La solution doit permettre aux différents acteurs de créer, suivre, traiter, collaborer et
+analyser les tickets au sein d’un environnement sécurisé et intégré.
+Mantis TT ne constitue donc pas une simple reproduction de MantisBT. Il s’agit d’une
+évolution fonctionnelle et technologique visant à construire une plateforme adaptée aux
+exigences d’une organisation moderne telle que Tunisie Telecom.
+
+2.2.4 Objectif général
+
+L’objectif général du projet est de concevoir et de développer une plateforme moderne de
+gestion des tickets permettant de centraliser les anomalies, les incidents, les demandes et les
+tâches techniques tout en améliorant la collaboration, la traçabilité et l’automatisation des
+processus.
+
+2.2.5 Objectifs spécifiques
+
+Le projet vise notamment à :
+
+— centraliser la gestion des tickets ;
+
+— améliorer la traçabilité des opérations ;
+
+— faciliter la collaboration entre les équipes ;
+
+— proposer une interface moderne et ergonomique ;
+
+— améliorer la gestion des utilisateurs et des permissions ;
+
+— permettre la personnalisation des workflows ;
+
+— intégrer des mécanismes de notification ;
+
+— fournir des tableaux de bord et des indicateurs ;
+
+— faciliter l’intégration avec des outils externes ;
+
+— intégrer les pratiques DevOps ;
+
+— assurer la sécurité et la confidentialité des données ;
+
+— permettre une évolution progressive de la plateforme.
+
+4
+
+Chapitre 2
+
+2.3. Vision fonctionnelle de la solution
+
+2.3 Vision fonctionnelle de la solution
+
+Mantis TT doit permettre de gérer le cycle de vie complet d’un ticket, depuis sa création
+jusqu’à sa clôture.
+Le cycle général peut être représenté comme suit :
+
+Création → Analyse → Affectation → Traitement → Validation → Clôture
+
+À chaque étape, les utilisateurs autorisés doivent pouvoir consulter l’état du ticket, ajouter des
+informations, communiquer avec les autres intervenants et suivre l’évolution du traitement.
+La plateforme doit également conserver l’historique des opérations afin de garantir la
+traçabilité complète du cycle de vie du ticket.
+
+2.4 Périmètre général du projet
+
+Le périmètre de Mantis TT comprend les fonctionnalités nécessaires à la gestion centralisée
+des tickets et à l’administration de la plateforme.
+Les principaux domaines fonctionnels sont :
+
+— authentification et gestion des utilisateurs ;
+
+— gestion des rôles et des permissions ;
+
+— gestion des projets ;
+
+— création et gestion des tickets ;
+
+— gestion des statuts et des workflows ;
+
+— commentaires et collaboration ;
+
+— gestion des pièces jointes ;
+
+— notifications ;
+
+— recherche et filtrage ;
+
+— tableaux de bord ;
+
+— rapports et statistiques ;
+
+— administration ;
+
+— journalisation et audit ;
+
+— intégration avec des systèmes externes.
+
+2.5 Parties prenantes du projet
+
+La réussite du projet Mantis TT dépend de l’implication de plusieurs parties prenantes
+intervenant à différents niveaux du système.
+Les parties prenantes représentent les personnes, les équipes ou les organisations qui utilisent
+la solution, participent à son fonctionnement ou sont concernées par ses résultats.
+
+2.5.1 Identification des parties prenantes
+
+Les principales parties prenantes identifiées sont :
+
+— les utilisateurs finaux ;
+
+— les équipes techniques ;
+
+5
+
+Chapitre 2
+
+2.6. Acteurs du système
+
+— les responsables de projets ;
+
+— les administrateurs fonctionnels ;
+
+— les administrateurs techniques ;
+
+— les responsables de la sécurité ;
+
+— les responsables de la gouvernance ;
+
+— les équipes DevOps ;
+
+— la direction.
+
+2.6 Acteurs du système
+
+La plateforme Mantis TT repose sur un modèle d’accès basé sur les rôles.
+Chaque acteur dispose d’un ensemble de permissions adaptées à ses responsabilités.
+Les principaux acteurs du système sont présentés ci-dessous.
+
+2.6.1 Utilisateur standard
+
+L’utilisateur standard représente toute personne autorisée à utiliser la plateforme.
+Il peut notamment :
+
+— consulter les projets autorisés ;
+
+— créer des tickets ;
+
+— consulter ses tickets ;
+
+— ajouter des commentaires ;
+
+— joindre des fichiers ;
+
+— suivre l’évolution de ses demandes ;
+
+— recevoir des notifications.
+
+2.6.2 Reporter
+
+Le reporter est un utilisateur chargé de signaler une anomalie, un incident ou une demande.
+Ses principales responsabilités sont :
+
+— créer un nouveau ticket ;
+
+— fournir une description détaillée du problème ;
+
+— définir les informations initiales du ticket ;
+
+— ajouter des pièces jointes ;
+
+— suivre l’évolution du traitement ;
+
+— communiquer avec les équipes responsables.
+
+2.6.3 Intervenant technique
+
+L’intervenant technique est chargé de l’analyse et du traitement des tickets qui lui sont
+affectés.
+Il peut :
+
+— consulter les tickets affectés ;
+
+— analyser les anomalies ;
+
+6
+
+Chapitre 2
+
+2.6. Acteurs du système
+
+— modifier le statut d’un ticket ;
+
+— ajouter des commentaires techniques ;
+
+— proposer une solution ;
+
+— associer des tâches techniques ;
+
+— ajouter des informations de résolution.
+
+2.6.4 Responsable de projet
+
+Le responsable de projet supervise l’activité d’un ou plusieurs projets.
+Ses responsabilités sont notamment :
+
+— superviser les tickets ;
+
+— affecter les tickets aux intervenants ;
+
+— suivre l’avancement des travaux ;
+
+— contrôler les délais de traitement ;
+
+— analyser les indicateurs ;
+
+— gérer les priorités ;
+
+— valider certaines transitions du workflow.
+
+2.6.5 Administrateur fonctionnel
+
+L’administrateur fonctionnel configure les éléments fonctionnels de la plateforme.
+Il peut notamment :
+
+— créer et modifier les projets ;
+
+— gérer les catégories ;
+
+— configurer les workflows ;
+
+— gérer les statuts ;
+
+— définir les priorités ;
+
+— configurer les champs personnalisés ;
+
+— gérer les règles de notification.
+
+2.6.6 Administrateur système
+
+L’administrateur système est responsable de l’administration technique de la plateforme.
+Ses responsabilités comprennent :
+
+— gérer les environnements techniques ;
+
+— superviser les services ;
+
+— gérer les configurations ;
+
+— assurer la disponibilité du système ;
+
+— superviser les performances ;
+
+— gérer les sauvegardes ;
+
+— superviser les déploiements.
+
+7
+
+Chapitre 2
+
+2.7. Matrice des responsabilités
+
+2.6.7 Administrateur de sécurité
+
+L’administrateur de sécurité assure la protection de la plateforme et des données.
+Il est responsable notamment de :
+
+— la gestion des politiques de sécurité ;
+
+— la surveillance des accès ;
+
+— l’analyse des événements de sécurité ;
+
+— la gestion des permissions sensibles ;
+
+— l’audit des activités ;
+
+— la détection des comportements anormaux.
+
+2.6.8 Équipe DevOps
+
+L’équipe DevOps intervient dans l’automatisation et l’exploitation de la plateforme.
+Elle assure notamment :
+
+— la gestion des pipelines CI/CD ;
+
+— la construction des images Docker ;
+
+— le déploiement de l’application ;
+
+— la gestion des environnements Kubernetes ;
+
+— la surveillance des services ;
+
+— l’automatisation des opérations.
+
+2.7 Matrice des responsabilités
+
+Le tableau suivant présente les principales responsabilités associées aux différents acteurs du
+système.
+
+Table 2.1 – Matrice des responsabilités des acteurs
+
+Activité
+Créer un ticket
+Consulter un ticket
+Traiter un ticket
+Affecter un ticket
+Gérer les utilisateurs
+Configurer le workflow
+plate-
+Déployer
+forme
+Superviser
+structure
+Analyser
+teurs
+
+indica-
+
+l’infra-
+
+les
+
+la
+
+Utilisateur
+X
+X
+
+Intervenant Manager Admin DevOps
+
+X
+X
+X
+
+X
+X
+X
+X
+
+X
+
+X
+X
+X
+X
+X
+X
+
+X
+
+X
+X
+
+X
+
+X
+
+8
+
+Chapitre 2
+
+2.8. Modèle d’autorisation
+
+2.8 Modèle d’autorisation
+
+Mantis TT adoptera un modèle d’autorisation basé principalement sur le contrôle d’accès par
+rôles, également appelé RBAC (Role-Based Access Control).
+Chaque utilisateur est associé à un ou plusieurs rôles. Chaque rôle possède un ensemble de
+permissions déterminant les actions autorisées sur la plateforme.
+Ce modèle permet de centraliser la gestion des droits d’accès et de garantir une séparation
+claire des responsabilités.
+À terme, le système pourra également intégrer des règles d’autorisation plus avancées basées
+sur le contexte, le projet, le niveau de sensibilité des données et les responsabilités de
+l’utilisateur.
+
+2.9 Conclusion
+
+L’identification des parties prenantes et des acteurs constitue une étape fondamentale dans la
+définition du cahier des charges.
+Elle permet de comprendre les responsabilités de chaque utilisateur et de définir les droits
+nécessaires à chaque rôle.
+Cette analyse servira de base à la définition des besoins fonctionnels et des cas d’utilisation de
+Mantis TT.
+La prochaine partie présentera les besoins fonctionnels détaillés du système.
+
+2.10 Besoins fonctionnels
+
+Les besoins fonctionnels décrivent les services et les fonctionnalités que le système Mantis TT
+doit fournir à ses utilisateurs.
+Chaque besoin est identifié par un code unique afin de faciliter sa traçabilité tout au long du
+cycle de développement.
+La nomenclature utilisée est la suivante :
+
+— BF-AUTH : Authentification et sécurité des comptes ;
+
+— BF-USER : Gestion des utilisateurs ;
+
+— BF-ROLE : Gestion des rôles et permissions ;
+
+— BF-PROJECT : Gestion des projets ;
+
+— BF-TICKET : Gestion des tickets ;
+
+— BF-WORKFLOW : Gestion des workflows ;
+
+— BF-COMM : Collaboration et commentaires ;
+
+— BF-NOTIF : Notifications ;
+
+— BF-REPORT : Rapports et tableaux de bord ;
+
+— BF-AUDIT : Audit et traçabilité.
+
+2.10.1 Authentification et gestion des sessions
+
+Le système doit fournir un mécanisme sécurisé permettant aux utilisateurs autorisés d’accéder
+à la plateforme.
+
+9
+
+Chapitre 2
+
+2.10. Besoins fonctionnels
+
+BF-AUTH-001 – Authentification
+
+Le système doit permettre à un utilisateur de s’authentifier à l’aide de ses identifiants.
+L’utilisateur doit fournir au minimum :
+
+— une adresse électronique ou un identifiant ;
+
+— un mot de passe.
+
+Après vérification des informations fournies, le système doit autoriser l’accès uniquement si les
+identifiants sont valides.
+
+BF-AUTH-002 – Gestion des échecs d’authentification
+
+En cas d’échec de l’authentification, le système doit :
+
+— refuser l’accès ;
+
+— afficher un message d’erreur approprié ;
+
+— éviter de révéler la cause précise de l’échec ;
+
+— enregistrer l’événement dans le journal de sécurité.
+
+BF-AUTH-003 – Déconnexion
+
+Le système doit permettre à l’utilisateur de se déconnecter explicitement de la plateforme.
+La déconnexion doit invalider la session ou le mécanisme d’authentification utilisé.
+Cette fonctionnalité doit être accessible depuis l’interface principale de l’application.
+
+BF-AUTH-004 – Expiration automatique de session
+
+Le système doit automatiquement invalider une session après une période d’inactivité
+configurable.
+Cette fonctionnalité permet de réduire les risques liés à l’utilisation d’une session laissée
+ouverte sur un poste partagé.
+
+BF-AUTH-005 – Réinitialisation du mot de passe
+
+Le système doit permettre à un utilisateur ayant perdu son mot de passe de demander sa
+réinitialisation.
+Le processus doit comprendre :
+
+1. la demande de réinitialisation ;
+
+2. la vérification de l’identité de l’utilisateur ;
+
+3. la génération d’un mécanisme temporaire ;
+
+4. la définition d’un nouveau mot de passe.
+
+BF-AUTH-006 – Authentification multifacteur
+
+Le système doit pouvoir prendre en charge l’authentification multifacteur.
+Cette fonctionnalité peut utiliser un second facteur d’authentification tel que :
+
+— un code temporaire ;
+
+— une application d’authentification ;
+
+— une notification de validation ;
+
+— un mécanisme d’authentification d’entreprise.
+
+10
+
+Chapitre 2
+
+2.10. Besoins fonctionnels
+
+BF-AUTH-007 – Authentification via un fournisseur externe
+
+Le système doit pouvoir être intégré avec les mécanismes d’authentification de l’entreprise.
+Les mécanismes envisagés sont notamment :
+
+— LDAP ;
+
+— Active Directory ;
+
+— OAuth 2.0 ;
+
+— OpenID Connect ;
+
+— SSO.
+
+2.10.2 Gestion des comptes utilisateurs
+
+La plateforme doit fournir les fonctionnalités nécessaires à la gestion du cycle de vie des
+comptes utilisateurs.
+
+BF-USER-001 – Création d’un compte utilisateur
+
+Un administrateur autorisé doit pouvoir créer un compte utilisateur.
+Les informations minimales d’un compte sont :
+
+— identifiant ;
+
+— nom ;
+
+— prénom ;
+
+— adresse électronique ;
+
+— statut du compte ;
+
+— rôle ou groupe d’appartenance.
+
+BF-USER-002 – Modification d’un compte
+
+Un utilisateur autorisé doit pouvoir modifier les informations d’un compte selon ses
+permissions.
+Les informations sensibles doivent être accessibles uniquement aux utilisateurs disposant des
+droits appropriés.
+
+BF-USER-003 – Activation et désactivation d’un compte
+
+Un administrateur doit pouvoir activer ou désactiver un compte utilisateur.
+Un compte désactivé ne doit plus pouvoir accéder à la plateforme.
+La désactivation d’un compte ne doit pas supprimer l’historique des opérations réalisées par
+cet utilisateur.
+
+BF-USER-004 – Recherche des utilisateurs
+
+Le système doit permettre aux utilisateurs autorisés de rechercher un utilisateur selon
+différents critères.
+Les critères peuvent inclure :
+
+— identifiant ;
+
+— nom ;
+
+— adresse électronique ;
+
+11
+
+Chapitre 2
+
+2.10. Besoins fonctionnels
+
+— statut ;
+
+— rôle ;
+
+— projet associé.
+
+BF-USER-005 – Gestion du profil utilisateur
+
+Chaque utilisateur doit pouvoir consulter son profil et modifier les informations qui lui sont
+accessibles.
+Il doit notamment pouvoir gérer :
+
+— ses informations personnelles ;
+
+— ses préférences d’affichage ;
+
+— ses préférences de notification ;
+
+— ses paramètres de sécurité.
+
+2.10.3 Gestion des rôles et des permissions
+
+Le système doit permettre de contrôler les actions accessibles à chaque utilisateur selon son
+rôle et son contexte d’utilisation.
+
+BF-ROLE-001 – Création d’un rôle
+
+Un administrateur autorisé doit pouvoir créer un rôle personnalisé.
+Chaque rôle doit être associé à un ensemble de permissions.
+
+BF-ROLE-002 – Attribution d’un rôle
+
+Le système doit permettre d’attribuer un ou plusieurs rôles à un utilisateur selon les règles de
+sécurité définies par l’organisation.
+
+BF-ROLE-003 – Gestion des permissions
+
+Un administrateur doit pouvoir gérer les permissions associées à un rôle.
+Les permissions peuvent concerner :
+
+— la consultation ;
+
+— la création ;
+
+— la modification ;
+
+— la suppression ;
+
+— l’affectation ;
+
+— la validation ;
+
+— l’administration.
+
+BF-ROLE-004 – Permissions au niveau du projet
+
+Le système doit permettre de définir des permissions différentes selon le projet auquel
+l’utilisateur appartient.
+Un utilisateur peut ainsi disposer de droits différents dans plusieurs projets.
+
+12
+
+Chapitre 2
+
+2.10. Besoins fonctionnels
+
+2.10.4 Gestion des projets
+
+La plateforme Mantis TT doit permettre de gérer plusieurs projets de manière indépendante.
+Chaque projet constitue un espace de travail permettant de regrouper les tickets, les
+utilisateurs, les catégories, les workflows et les règles de gestion associés.
+Cette organisation permet de répondre aux besoins d’une grande organisation composée de
+plusieurs équipes et domaines d’activité.
+
+BF-PROJECT-001 – Création d’un projet
+
+Un administrateur autorisé doit pouvoir créer un nouveau projet.
+La création d’un projet doit permettre de renseigner au minimum :
+
+— le nom du projet ;
+
+— une description ;
+
+— un identifiant unique ;
+
+— le statut du projet ;
+
+— le responsable du projet ;
+
+— la date de création ;
+
+— les paramètres de visibilité.
+
+BF-PROJECT-002 – Modification d’un projet
+
+Un utilisateur disposant des permissions appropriées doit pouvoir modifier les informations
+d’un projet.
+Toute modification importante doit être enregistrée dans l’historique d’audit.
+
+BF-PROJECT-003 – Activation et archivage d’un projet
+
+Le système doit permettre d’activer, de suspendre ou d’archiver un projet.
+Un projet archivé ne doit plus permettre la création de nouveaux tickets, sauf pour les
+utilisateurs disposant d’une permission spécifique.
+Les données historiques du projet doivent rester accessibles en lecture.
+
+BF-PROJECT-004 – Gestion des membres d’un projet
+
+Le responsable autorisé doit pouvoir ajouter ou retirer des utilisateurs d’un projet.
+Chaque membre doit être associé à un rôle spécifique au sein du projet.
+Un même utilisateur peut posséder des rôles différents dans plusieurs projets.
+
+BF-PROJECT-005 – Configuration d’un projet
+
+Le système doit permettre de configurer les paramètres spécifiques à chaque projet.
+Les éléments configurables peuvent inclure :
+
+— les catégories ;
+
+— les priorités ;
+
+— les niveaux de sévérité ;
+
+— les statuts ;
+
+— les workflows ;
+
+— les champs personnalisés ;
+
+13
+
+Chapitre 2
+
+2.10. Besoins fonctionnels
+
+— les règles de notification ;
+— les permissions.
+
+BF-PROJECT-006 – Organisation hiérarchique des projets
+
+La plateforme doit pouvoir permettre l’organisation de projets sous forme hiérarchique.
+Cette fonctionnalité peut être utilisée pour représenter :
+
+— une direction ;
+— un domaine ;
+— un programme ;
+— un projet ;
+— un sous-projet.
+
+Cette organisation facilite la gestion de structures complexes et la consolidation des
+indicateurs.
+
+BF-PROJECT-007 – Tableau de bord d’un projet
+
+Chaque projet doit disposer d’un tableau de bord présentant une synthèse de son activité.
+Les indicateurs peuvent inclure :
+
+— le nombre total de tickets ;
+— les tickets ouverts ;
+— les tickets en cours ;
+— les tickets résolus ;
+— les tickets en retard ;
+— la répartition par priorité ;
+— la répartition par statut ;
+— les délais moyens de résolution.
+
+2.10.5 Gestion des catégories
+
+Le système doit permettre de définir des catégories afin de classer les tickets selon leur
+domaine fonctionnel ou technique.
+
+BF-PROJECT-008 – Création d’une catégorie
+
+Un administrateur ou un responsable autorisé doit pouvoir créer une catégorie associée à un
+projet.
+Une catégorie doit posséder au minimum :
+
+— un nom ;
+— une description ;
+— un statut ;
+— un responsable éventuel.
+
+BF-PROJECT-009 – Modification d’une catégorie
+
+Le système doit permettre de modifier une catégorie selon les permissions de l’utilisateur.
+La modification ne doit pas supprimer les informations historiques associées aux tickets
+existants.
+
+14
+
+Chapitre 2
+
+2.11. Conclusion de la gestion des projets
+
+BF-PROJECT-010 – Désactivation d’une catégorie
+
+Une catégorie doit pouvoir être désactivée sans supprimer les tickets qui lui sont déjà associés.
+
+2.10.6 Gestion des versions et des releases
+
+Mantis TT doit permettre d’associer les tickets à des versions ou à des releases d’un projet.
+Cette fonctionnalité permet de suivre les anomalies et les demandes d’évolution dans le cycle
+de développement logiciel.
+
+BF-PROJECT-011 – Création d’une version
+
+Un utilisateur autorisé doit pouvoir créer une version associée à un projet.
+Une version peut contenir :
+
+— un nom ;
+
+— un numéro de version ;
+
+— une description ;
+
+— une date prévue ;
+
+— une date de publication ;
+
+— un statut.
+
+BF-PROJECT-012 – Association d’un ticket à une version
+
+Le système doit permettre d’associer un ticket à une version cible.
+Cette association permet de déterminer les tickets prévus pour une release donnée.
+
+BF-PROJECT-013 – Suivi de l’avancement d’une version
+
+Le système doit fournir une vue permettant de suivre l’avancement d’une version.
+Cette vue doit notamment présenter :
+
+— le nombre de tickets associés ;
+
+— les tickets terminés ;
+
+— les tickets restants ;
+
+— le pourcentage d’avancement ;
+
+— les tickets bloquants.
+
+2.11 Conclusion de la gestion des projets
+
+La gestion des projets constitue une fonctionnalité centrale de Mantis TT.
+Elle permet d’organiser les activités, les utilisateurs, les tickets et les règles de fonctionnement
+dans des espaces de travail indépendants.
+Cette organisation offre une grande flexibilité et permet d’adapter la plateforme aux
+différentes structures et équipes de l’organisation.
+La prochaine partie sera consacrée au cœur de la solution : la gestion complète du cycle de vie
+des tickets.
+
+15
+
+Chapitre 2
+
+2.11. Conclusion de la gestion des projets
+
+2.11.1 Gestion des tickets
+
+Le ticket constitue l’élément central de la plateforme Mantis TT.
+Il représente une anomalie, un incident, une demande de service, une demande d’évolution ou
+une tâche nécessitant un suivi.
+La plateforme doit assurer la gestion complète du cycle de vie d’un ticket, depuis sa création
+jusqu’à sa résolution et sa clôture.
+Chaque ticket doit posséder un identifiant unique permettant son suivi pendant toute sa
+durée de vie.
+
+BF-TICKET-001 – Création d’un ticket
+
+Le système doit permettre à un utilisateur autorisé de créer un nouveau ticket.
+Lors de la création, l’utilisateur doit pouvoir renseigner au minimum :
+
+— le titre du ticket ;
+
+— la description détaillée ;
+
+— le projet concerné ;
+
+— la catégorie ;
+
+— le type du ticket ;
+
+— la priorité ;
+
+— le niveau de sévérité ;
+
+— les pièces jointes éventuelles.
+
+Le système doit automatiquement enregistrer la date de création ainsi que l’identité du
+créateur.
+
+BF-TICKET-002 – Gestion des types de tickets
+
+Le système doit permettre de différencier plusieurs types de tickets.
+Les types peuvent notamment inclure :
+
+— anomalie ;
+
+— incident ;
+
+— demande de service ;
+
+— demande d’évolution ;
+
+— tâche technique ;
+
+— problème ;
+
+— demande d’information.
+
+La liste des types doit pouvoir être configurée par un administrateur autorisé.
+
+BF-TICKET-003 – Gestion de la priorité
+
+Chaque ticket doit posséder un niveau de priorité permettant de déterminer l’ordre de
+traitement.
+Les niveaux de priorité peuvent être :
+
+— très faible ;
+
+— faible ;
+
+— normale ;
+
+16
+
+Chapitre 2
+
+2.11. Conclusion de la gestion des projets
+
+— haute ;
+
+— critique.
+
+La priorité doit pouvoir être modifiée par les utilisateurs autorisés.
+
+BF-TICKET-004 – Gestion de la sévérité
+
+Le système doit permettre d’indiquer l’impact technique ou fonctionnel d’un ticket.
+Le niveau de sévérité peut être utilisé pour distinguer :
+
+— une anomalie mineure ;
+
+— une anomalie majeure ;
+
+— une dégradation de service ;
+
+— une indisponibilité critique.
+
+La priorité et la sévérité doivent être gérées comme deux informations distinctes.
+
+BF-TICKET-005 – Identifiant unique
+
+Lors de la création d’un ticket, le système doit générer automatiquement un identifiant unique.
+Cet identifiant doit permettre :
+
+— la recherche du ticket ;
+
+— son référencement ;
+
+— son suivi ;
+
+— son intégration avec des systèmes externes.
+
+2.11.2 Consultation et recherche des tickets
+
+La plateforme doit fournir des mécanismes efficaces permettant aux utilisateurs de retrouver
+rapidement les tickets auxquels ils ont accès.
+
+BF-TICKET-006 – Consultation d’un ticket
+
+Un utilisateur autorisé doit pouvoir consulter les informations d’un ticket.
+La vue détaillée doit présenter notamment :
+
+— les informations générales ;
+
+— le statut ;
+
+— la priorité ;
+
+— la sévérité ;
+
+— le créateur ;
+
+— l’utilisateur affecté ;
+
+— les commentaires ;
+
+— les pièces jointes ;
+
+— l’historique des modifications.
+
+17
+
+Chapitre 2
+
+2.11. Conclusion de la gestion des projets
+
+BF-TICKET-007 – Recherche de tickets
+
+Le système doit permettre de rechercher un ticket à partir de plusieurs critères.
+Les critères peuvent inclure :
+
+— identifiant ;
+
+— titre ;
+
+— projet ;
+
+— type ;
+
+— statut ;
+
+— priorité ;
+
+— sévérité ;
+
+— utilisateur créateur ;
+
+— utilisateur affecté ;
+
+— date de création.
+
+BF-TICKET-008 – Filtrage avancé
+
+Le système doit permettre de combiner plusieurs critères de recherche afin de construire des
+filtres avancés.
+L’utilisateur doit pouvoir sauvegarder certains filtres pour les réutiliser ultérieurement.
+
+2.11.3 Affectation des tickets
+
+L’affectation permet d’attribuer la responsabilité du traitement d’un ticket à un utilisateur ou
+à une équipe.
+
+BF-TICKET-009 – Affectation à un utilisateur
+
+Un utilisateur autorisé doit pouvoir affecter un ticket à un intervenant.
+L’affectation doit être enregistrée dans l’historique du ticket.
+
+BF-TICKET-010 – Affectation à une équipe
+
+Le système doit permettre d’affecter un ticket à une équipe.
+Les membres de l’équipe doivent pouvoir consulter les tickets qui leur sont attribués selon
+leurs permissions.
+
+BF-TICKET-011 – Réaffectation d’un ticket
+
+Un utilisateur autorisé doit pouvoir réaffecter un ticket à un autre utilisateur ou à une autre
+équipe.
+La réaffectation doit être tracée avec :
+
+— l’ancien responsable ;
+
+— le nouveau responsable ;
+
+— l’auteur de la modification ;
+
+— la date de la modification.
+
+18
+
+Chapitre 2
+
+2.11. Conclusion de la gestion des projets
+
+2.11.4 Modification des tickets
+
+Le système doit permettre la modification des informations d’un ticket selon les droits de
+l’utilisateur.
+Les modifications doivent être contrôlées et enregistrées dans l’historique.
+
+BF-TICKET-012 – Modification d’un ticket
+
+Un utilisateur autorisé doit pouvoir modifier les informations d’un ticket.
+Les champs modifiables dépendent du rôle de l’utilisateur et de l’état actuel du ticket.
+
+BF-TICKET-013 – Historique des modifications
+
+Le système doit conserver l’historique des modifications apportées à un ticket.
+L’historique doit permettre d’identifier :
+
+— l’utilisateur ayant effectué l’action ;
+
+— la date et l’heure ;
+
+— le champ modifié ;
+
+— l’ancienne valeur ;
+
+— la nouvelle valeur.
+
+2.11.5 Résolution et clôture des tickets
+
+La plateforme doit gérer les différentes étapes finales du cycle de vie d’un ticket.
+
+BF-TICKET-014 – Résolution d’un ticket
+
+Un intervenant autorisé doit pouvoir déclarer qu’un ticket a été traité.
+La résolution doit obligatoirement être accompagnée d’une information permettant de décrire
+la solution appliquée.
+
+BF-TICKET-015 – Validation de la résolution
+
+Un utilisateur autorisé doit pouvoir valider la résolution proposée.
+La validation peut être effectuée par :
+
+— le créateur du ticket ;
+
+— le responsable du projet ;
+
+— un responsable métier ;
+
+— un utilisateur disposant d’une permission spécifique.
+
+BF-TICKET-016 – Clôture d’un ticket
+
+Après validation de la résolution, le ticket doit pouvoir être clôturé.
+Un ticket clôturé doit rester consultable afin de préserver l’historique et la traçabilité.
+
+BF-TICKET-017 – Réouverture d’un ticket
+
+Un ticket clôturé doit pouvoir être rouvert par un utilisateur autorisé lorsque le problème
+persiste ou réapparaît.
+La réouverture doit être enregistrée dans l’historique.
+
+19
+
+Chapitre 2
+
+2.12. Conclusion de la gestion des tickets
+
+2.11.6 Gestion des pièces jointes
+
+Le système doit permettre d’associer des fichiers aux tickets afin de fournir des informations
+complémentaires.
+
+BF-TICKET-018 – Ajout d’une pièce jointe
+
+Un utilisateur autorisé doit pouvoir ajouter une pièce jointe à un ticket.
+Les fichiers peuvent notamment être :
+
+— des captures d’écran ;
+— des journaux d’exécution ;
+— des documents ;
+— des fichiers de configuration ;
+— des rapports techniques.
+
+BF-TICKET-019 – Sécurisation des pièces jointes
+
+Le système doit contrôler les fichiers importés.
+Les contrôles doivent notamment porter sur :
+
+— le type de fichier ;
+— la taille maximale ;
+— les droits d’accès ;
+— la sécurité du contenu.
+
+2.11.7 Gestion des relations entre tickets
+
+Le système doit permettre de créer des relations entre plusieurs tickets.
+Les relations peuvent notamment être :
+
+— dépend de ;
+— bloque ;
+— est lié à ;
+— est un doublon de ;
+— est une sous-tâche de.
+
+BF-TICKET-020 – Association de tickets
+
+Un utilisateur autorisé doit pouvoir associer deux ou plusieurs tickets afin de représenter une
+relation fonctionnelle ou technique entre eux.
+La relation doit être visible depuis les tickets concernés.
+
+2.12 Conclusion de la gestion des tickets
+
+La gestion des tickets constitue le cœur fonctionnel de Mantis TT.
+La plateforme doit couvrir l’ensemble du cycle de vie d’une demande, depuis sa création
+jusqu’à sa résolution, sa validation et sa clôture.
+La conservation de l’historique, la gestion des responsabilités, la recherche avancée et la
+possibilité de relier plusieurs tickets garantissent une traçabilité complète des activités.
+La prochaine partie sera consacrée à la gestion des workflows et des processus de traitement.
+
+20
+
+Chapitre 2
+
+2.12. Conclusion de la gestion des tickets
+
+2.12.1 Gestion des workflows
+
+Le workflow représente l’ensemble des étapes et des transitions qu’un ticket peut suivre au
+cours de son cycle de vie.
+Mantis TT doit permettre de définir et de contrôler les processus de traitement des tickets
+selon le type de projet, le type de ticket et les règles de l’organisation.
+Le workflow doit permettre de contrôler les transitions entre les différents états d’un ticket.
+
+BF-WORKFLOW-001 – Gestion des statuts
+
+Le système doit permettre de définir les différents statuts d’un ticket.
+Les statuts standards peuvent inclure :
+
+— nouveau ;
+— confirmé ;
+— en analyse ;
+— affecté ;
+— en cours ;
+— en attente ;
+— résolu ;
+— fermé ;
+— réouvert.
+
+La liste des statuts doit pouvoir être adaptée selon les besoins du projet.
+
+BF-WORKFLOW-002 – Gestion des transitions
+
+Le système doit permettre de définir les transitions autorisées entre les différents statuts.
+Une transition doit pouvoir être contrôlée selon :
+
+— le rôle de l’utilisateur ;
+— le projet ;
+— le type de ticket ;
+— l’état actuel du ticket ;
+— les règles de validation.
+
+BF-WORKFLOW-003 – Contrôle des transitions
+
+Le système doit empêcher un utilisateur d’effectuer une transition non autorisée.
+Par exemple, un ticket ne doit pas pouvoir passer directement de l’état Nouveau à l’état
+Fermé si les règles du workflow exigent une analyse et une validation préalables.
+
+BF-WORKFLOW-004 – Configuration des workflows
+
+Un administrateur autorisé doit pouvoir créer et modifier les workflows associés aux projets.
+La configuration doit permettre de définir :
+
+— les statuts ;
+— les transitions ;
+— les rôles autorisés ;
+— les conditions ;
+— les actions automatiques.
+
+21
+
+Chapitre 2
+
+2.12. Conclusion de la gestion des tickets
+
+BF-WORKFLOW-005 – Actions automatiques
+
+Le système doit pouvoir exécuter automatiquement certaines actions lors d’une transition.
+Les actions peuvent inclure :
+
+— l’envoi d’une notification ;
+
+— l’affectation automatique d’un ticket ;
+
+— la modification d’un champ ;
+
+— la création d’une tâche ;
+
+— l’enregistrement d’un événement dans l’audit.
+
+BF-WORKFLOW-006 – Règles conditionnelles
+
+Le système doit pouvoir appliquer des conditions avant d’autoriser une transition.
+Par exemple, la clôture d’un ticket peut nécessiter :
+
+— la présence d’une description de résolution ;
+
+— la validation par un responsable ;
+
+— la vérification d’une checklist ;
+
+— la confirmation du demandeur.
+
+2.12.2 Gestion des validations
+
+Certaines étapes du traitement peuvent nécessiter l’intervention d’un responsable ou d’un
+utilisateur disposant d’une autorisation particulière.
+
+BF-WORKFLOW-007 – Validation d’une action
+
+Le système doit permettre de demander la validation d’une action importante.
+Les actions pouvant nécessiter une validation sont notamment :
+
+— la clôture d’un ticket critique ;
+
+— la validation d’une résolution ;
+
+— la mise en production d’une correction ;
+
+— la modification d’une priorité critique.
+
+BF-WORKFLOW-008 – Validation multi-niveaux
+
+Le système doit pouvoir gérer plusieurs niveaux de validation lorsqu’un processus l’exige.
+Chaque niveau doit être associé à un rôle ou à un groupe d’utilisateurs spécifique.
+
+2.12.3 Gestion des niveaux de service
+
+Mantis TT doit pouvoir intégrer des mécanismes de suivi des niveaux de service afin de
+mesurer les délais de prise en charge et de résolution des tickets.
+
+22
+
+Chapitre 2
+
+2.13. Conclusion de la gestion des workflows
+
+BF-WORKFLOW-009 – Définition d’un niveau de service
+
+Un administrateur autorisé doit pouvoir définir des objectifs de traitement selon :
+
+— la priorité ;
+— la sévérité ;
+— le type de ticket ;
+— le projet ;
+— le niveau de criticité.
+
+BF-WORKFLOW-010 – Suivi des délais
+
+Le système doit mesurer automatiquement :
+
+— le délai avant prise en charge ;
+— le délai de traitement ;
+— le délai de résolution ;
+— le délai total de traitement.
+
+BF-WORKFLOW-011 – Alertes de dépassement
+
+Le système doit générer des alertes lorsqu’un ticket approche ou dépasse le délai défini par le
+niveau de service.
+Les alertes peuvent être envoyées :
+
+— à l’intervenant ;
+— au responsable du projet ;
+— au manager ;
+— à l’équipe concernée.
+
+2.12.4 Workflow standard proposé
+
+Le workflow standard de Mantis TT peut être représenté comme suit :
+
+Nouveau → Confirmé → Affecté → En cours → Résolu → Fermé
+
+Dans le cas où la résolution ne serait pas satisfaisante, le ticket peut être réouvert :
+
+Fermé → Réouvert → En cours
+
+Ce workflow constitue une base générale pouvant être personnalisée selon les besoins de
+chaque projet.
+
+2.13 Conclusion de la gestion des workflows
+
+La gestion des workflows permet de formaliser les processus de traitement des tickets et de
+contrôler les transitions entre les différentes étapes.
+La possibilité de configurer les statuts, les transitions, les validations et les actions
+automatiques constitue un élément essentiel de la flexibilité de Mantis TT.
+L’intégration du suivi des niveaux de service permet également d’améliorer le contrôle des
+délais de traitement et la qualité de service.
+La prochaine partie sera consacrée à la collaboration entre les utilisateurs, aux commentaires
+et aux notifications.
+
+23
+
+Chapitre 2
+
+2.13. Conclusion de la gestion des workflows
+
+2.13.1 Collaboration et communication
+
+Mantis TT doit fournir des fonctionnalités permettant aux différents acteurs de collaborer
+autour des tickets.
+Ces fonctionnalités doivent faciliter le partage d’informations, la communication entre les
+équipes et la conservation des échanges liés au traitement d’un ticket.
+
+BF-COMM-001 – Ajout de commentaires
+
+Un utilisateur autorisé doit pouvoir ajouter un commentaire à un ticket.
+Le commentaire doit être associé à son auteur ainsi qu’à la date et à l’heure de publication.
+
+BF-COMM-002 – Modification d’un commentaire
+
+Un utilisateur doit pouvoir modifier ses propres commentaires selon les règles de sécurité
+définies par le système.
+Les modifications doivent être tracées afin de préserver l’historique des échanges.
+
+BF-COMM-003 – Commentaires internes
+
+Le système doit pouvoir permettre la création de commentaires internes visibles uniquement
+par certains utilisateurs ou groupes autorisés.
+Cette fonctionnalité permet de partager des informations sensibles entre les équipes
+responsables du traitement d’un ticket.
+
+BF-COMM-004 – Mentions d’utilisateurs
+
+Un utilisateur doit pouvoir mentionner un autre utilisateur dans un commentaire.
+L’utilisateur mentionné doit pouvoir recevoir une notification selon ses préférences.
+
+BF-COMM-005 – Historique des échanges
+
+Le système doit conserver l’ensemble des commentaires associés à un ticket.
+Les échanges doivent rester consultables selon les permissions de l’utilisateur.
+
+2.13.2 Gestion des notifications
+
+Mantis TT doit fournir un système de notification permettant d’informer les utilisateurs des
+événements importants liés aux tickets et aux projets.
+
+BF-NOTIF-001 – Notification lors de la création
+
+Le système doit pouvoir notifier les utilisateurs concernés lorsqu’un nouveau ticket est créé.
+
+BF-NOTIF-002 – Notification lors d’une affectation
+
+Lorsqu’un ticket est affecté à un utilisateur ou à une équipe, le système doit pouvoir générer
+une notification.
+La notification doit contenir les informations essentielles du ticket ainsi que la responsabilité
+attribuée.
+
+24
+
+Chapitre 2
+
+2.13. Conclusion de la gestion des workflows
+
+BF-NOTIF-003 – Notification lors d’une modification
+
+Le système doit pouvoir notifier les utilisateurs concernés lorsqu’une modification importante
+est apportée à un ticket.
+Les événements concernés peuvent inclure :
+
+— une modification de priorité ;
+
+— un changement de statut ;
+
+— une réaffectation ;
+
+— un nouveau commentaire ;
+
+— l’ajout d’une pièce jointe.
+
+BF-NOTIF-004 – Notification lors d’un changement de statut
+
+Le système doit pouvoir notifier les acteurs concernés lorsqu’un ticket change de statut.
+Les notifications doivent respecter les règles de visibilité et les permissions du projet.
+
+BF-NOTIF-005 – Gestion des préférences de notification
+
+Chaque utilisateur doit pouvoir configurer ses préférences de notification.
+Il doit notamment pouvoir choisir :
+
+— les événements qui déclenchent une notification ;
+
+— le canal de notification ;
+
+— la fréquence des notifications.
+
+BF-NOTIF-006 – Gestion des canaux de notification
+
+Le système doit pouvoir prendre en charge plusieurs canaux de notification.
+Les canaux envisagés sont notamment :
+
+— les notifications dans l’application ;
+
+— le courrier électronique ;
+
+— les notifications via des systèmes externes ;
+
+— les webhooks.
+
+BF-NOTIF-007 – Regroupement des notifications
+
+Le système doit pouvoir regrouper plusieurs événements afin d’éviter l’envoi d’un nombre
+excessif de notifications à un même utilisateur.
+Cette fonctionnalité permet d’améliorer l’expérience utilisateur et de réduire le volume de
+notifications.
+
+2.13.3 Suivi des activités
+
+Le système doit permettre à un utilisateur de consulter les activités récentes liées aux projets
+et aux tickets auxquels il a accès.
+Les activités peuvent inclure :
+
+— la création d’un ticket ;
+
+— une modification ;
+
+25
+
+Chapitre 2
+
+2.14. Conclusion de la collaboration et des notifications
+
+— un commentaire ;
+
+— une affectation ;
+
+— un changement de statut ;
+
+— une résolution.
+
+BF-COMM-006 – Flux d’activité
+
+La plateforme doit fournir un flux d’activité permettant de visualiser les événements récents.
+Le flux doit pouvoir être filtré selon :
+
+— le projet ;
+
+— le type d’événement ;
+
+— l’utilisateur ;
+
+— la période.
+
+2.14 Conclusion de la collaboration et des notifications
+
+Les fonctionnalités de collaboration et de notification permettent d’améliorer la
+communication entre les différents acteurs impliqués dans le traitement des tickets.
+La conservation des commentaires, la notification des événements importants et le suivi des
+activités contribuent à améliorer la traçabilité et la réactivité des équipes.
+La prochaine partie sera consacrée aux tableaux de bord, aux rapports et aux indicateurs de
+performance.
+
+2.14.1 Tableaux de bord
+
+Mantis TT doit fournir des tableaux de bord permettant de présenter une synthèse claire et
+actualisée de l’activité de la plateforme.
+Les informations affichées doivent être adaptées au rôle de l’utilisateur et à ses permissions.
+
+BF-REPORT-001 – Tableau de bord personnalisé
+
+Le système doit permettre à chaque utilisateur de consulter un tableau de bord adapté à son
+rôle.
+Le tableau de bord peut présenter :
+
+— les tickets qui lui sont affectés ;
+
+— les tickets récemment créés ;
+
+— les tickets en retard ;
+
+— les tickets prioritaires ;
+
+— les activités récentes ;
+
+— les notifications importantes.
+
+BF-REPORT-002 – Tableau de bord projet
+
+Chaque projet doit disposer d’un tableau de bord présentant une vision synthétique de son
+activité.
+Les indicateurs peuvent inclure :
+
+— le nombre total de tickets ;
+
+26
+
+Chapitre 2
+
+2.14. Conclusion de la collaboration et des notifications
+
+— la répartition par statut ;
+
+— la répartition par priorité ;
+
+— la répartition par type ;
+
+— le nombre de tickets résolus ;
+
+— le nombre de tickets en retard ;
+
+— le temps moyen de résolution.
+
+BF-REPORT-003 – Tableau de bord directionnel
+
+Le système doit pouvoir fournir une vue consolidée permettant aux responsables de suivre
+l’activité de plusieurs projets ou équipes.
+Cette vue doit permettre d’identifier :
+
+— les projets présentant un retard ;
+
+— les tickets critiques ;
+
+— les tendances d’activité ;
+
+— les problèmes récurrents ;
+
+— les performances globales des équipes.
+
+2.14.2 Rapports
+
+La plateforme doit permettre de générer des rapports à partir des données relatives aux
+tickets et aux projets.
+
+BF-REPORT-004 – Génération de rapports
+
+Un utilisateur autorisé doit pouvoir générer un rapport selon différents critères.
+Les rapports peuvent être basés sur :
+
+— un projet ;
+
+— une période ;
+
+— un utilisateur ;
+
+— une équipe ;
+
+— un statut ;
+
+— une priorité ;
+
+— un type de ticket.
+
+BF-REPORT-005 – Export des données
+
+Le système doit permettre l’export des résultats et des rapports dans différents formats.
+Les formats envisagés sont notamment :
+
+— PDF ;
+
+— CSV ;
+
+— Excel.
+
+27
+
+Chapitre 2
+
+2.14. Conclusion de la collaboration et des notifications
+
+BF-REPORT-006 – Rapports périodiques
+
+Le système doit pouvoir générer automatiquement des rapports à intervalles réguliers.
+Les périodes peuvent être :
+
+— quotidienne ;
+— hebdomadaire ;
+— mensuelle ;
+— trimestrielle.
+
+Les rapports peuvent être transmis automatiquement aux responsables concernés.
+
+2.14.3
+
+Indicateurs de performance
+
+Mantis TT doit permettre de mesurer la performance des processus de traitement des tickets
+à l’aide d’indicateurs clés.
+
+BF-REPORT-007 – Temps moyen de résolution
+
+Le système doit calculer le temps moyen nécessaire à la résolution des tickets.
+Cet indicateur peut être calculé selon :
+
+— le projet ;
+— le type de ticket ;
+— la priorité ;
+— l’équipe ;
+— la période.
+
+BF-REPORT-008 – Analyse du volume des tickets
+
+Le système doit permettre de suivre l’évolution du nombre de tickets créés, traités et clôturés.
+Cette analyse permet d’identifier les périodes de forte activité et les tendances d’évolution.
+
+BF-REPORT-009 – Suivi du respect des SLA
+
+Le système doit fournir des indicateurs permettant de mesurer le respect des objectifs de
+niveau de service.
+Les indicateurs peuvent inclure :
+
+— le pourcentage de tickets traités dans les délais ;
+— le nombre de dépassements ;
+— le délai moyen de dépassement ;
+— le taux de respect global des SLA.
+
+BF-REPORT-010 – Analyse des tendances
+
+La plateforme doit permettre d’identifier les tendances liées aux tickets.
+L’analyse peut porter notamment sur :
+
+— les catégories les plus fréquentes ;
+— les problèmes récurrents ;
+— les équipes les plus sollicitées ;
+— les périodes de forte activité ;
+— les types d’incidents les plus fréquents.
+
+28
+
+Chapitre 2
+
+2.15. Conclusion des tableaux de bord et du reporting
+
+2.14.4 Visualisation des données
+
+Les informations statistiques doivent être présentées sous une forme facilement
+compréhensible.
+Le système doit pouvoir utiliser :
+
+— des graphiques ;
+
+— des tableaux ;
+
+— des indicateurs numériques ;
+
+— des diagrammes de répartition ;
+
+— des courbes d’évolution.
+
+2.15 Conclusion des tableaux de bord et du reporting
+
+Les tableaux de bord et les fonctionnalités de reporting permettent de transformer les données
+opérationnelles en informations utiles à la prise de décision.
+Ces fonctionnalités permettent aux utilisateurs, aux responsables de projets et à la direction
+de disposer d’une vision claire de l’activité et de la performance des processus de traitement.
+La prochaine partie sera consacrée à l’administration, à l’audit et à la traçabilité des
+opérations.
+
+2.15.1 Administration du système
+
+Mantis TT doit fournir un espace d’administration permettant aux utilisateurs autorisés de
+configurer et de superviser les différents éléments de la plateforme.
+L’accès aux fonctionnalités d’administration doit être strictement contrôlé selon les rôles et les
+permissions attribués aux utilisateurs.
+
+BF-ADMIN-001 – Administration générale
+
+Un administrateur autorisé doit pouvoir gérer les paramètres généraux de la plateforme.
+Ces paramètres peuvent notamment concerner :
+
+— le nom de la plateforme ;
+
+— les paramètres régionaux ;
+
+— la langue ;
+
+— le fuseau horaire ;
+
+— les paramètres de notification ;
+
+— les paramètres de sécurité.
+
+BF-ADMIN-002 – Gestion des paramètres
+
+Le système doit permettre de modifier les paramètres configurables sans nécessiter une
+modification du code source de l’application.
+Toute modification d’un paramètre critique doit être enregistrée dans le journal d’audit.
+
+29
+
+Chapitre 2
+
+2.15. Conclusion des tableaux de bord et du reporting
+
+BF-ADMIN-003 – Gestion des référentiels
+
+L’administrateur doit pouvoir gérer les référentiels utilisés par l’application.
+Les référentiels peuvent inclure :
+
+— les types de tickets ;
+
+— les priorités ;
+
+— les niveaux de sévérité ;
+
+— les statuts ;
+
+— les catégories ;
+
+— les types de résolution.
+
+2.15.2 Audit et traçabilité
+
+Mantis TT doit garantir la traçabilité des opérations importantes effectuées sur la plateforme.
+Cette fonctionnalité est particulièrement importante dans un environnement professionnel
+nécessitant un suivi précis des actions des utilisateurs.
+
+BF-AUDIT-001 – Journalisation des événements
+
+Le système doit enregistrer les événements importants réalisés sur la plateforme.
+Les événements peuvent inclure :
+
+— une connexion ;
+
+— une déconnexion ;
+
+— la création d’un ticket ;
+
+— la modification d’un ticket ;
+
+— une suppression ;
+
+— une modification de permission ;
+
+— une modification de configuration.
+
+BF-AUDIT-002 – Informations enregistrées
+
+Chaque événement d’audit doit contenir au minimum :
+
+— l’identité de l’utilisateur ;
+
+— la date et l’heure ;
+
+— l’action effectuée ;
+
+— la ressource concernée ;
+
+— l’adresse IP lorsque cela est nécessaire ;
+
+— le résultat de l’opération.
+
+BF-AUDIT-003 – Consultation des journaux d’audit
+
+Les utilisateurs disposant des permissions appropriées doivent pouvoir consulter les journaux
+d’audit.
+La consultation doit permettre de rechercher et de filtrer les événements selon :
+
+— l’utilisateur ;
+
+— la période ;
+
+30
+
+Chapitre 2
+
+2.15. Conclusion des tableaux de bord et du reporting
+
+— le type d’action ;
+
+— la ressource concernée ;
+
+— le résultat de l’opération.
+
+BF-AUDIT-004 – Protection des journaux d’audit
+
+Les journaux d’audit doivent être protégés contre toute modification non autorisée.
+Un utilisateur ne doit pas pouvoir supprimer ou modifier les traces de ses propres actions sans
+disposer d’une autorisation spécifique.
+
+2.15.3 Gestion des sauvegardes
+
+Le système doit permettre de mettre en place des mécanismes de sauvegarde afin de protéger
+les données de la plateforme.
+
+BF-ADMIN-004 – Sauvegarde des données
+
+La plateforme doit pouvoir être intégrée à un mécanisme de sauvegarde périodique des
+données.
+Les éléments concernés peuvent inclure :
+
+— la base de données ;
+
+— les pièces jointes ;
+
+— les fichiers de configuration ;
+
+— les journaux importants.
+
+BF-ADMIN-005 – Restauration des données
+
+Un administrateur autorisé doit pouvoir restaurer les données à partir d’une sauvegarde
+valide.
+Les opérations de restauration doivent être contrôlées et tracées.
+
+2.15.4
+
+Intégration avec des systèmes externes
+
+Mantis TT doit pouvoir communiquer avec des systèmes externes au moyen d’interfaces
+d’intégration standardisées.
+
+BF-INTEGRATION-001 – Interface de programmation
+
+La plateforme doit fournir une API permettant à des systèmes externes d’interagir avec les
+fonctionnalités autorisées.
+L’API doit permettre notamment :
+
+— la consultation des tickets ;
+
+— la création de tickets ;
+
+— la modification des tickets ;
+
+— la consultation des projets ;
+
+— l’intégration avec des outils externes.
+
+31
+
+Chapitre 2
+
+2.16. Synthèse des besoins fonctionnels
+
+BF-INTEGRATION-002 – Gestion des webhooks
+
+Le système doit pouvoir envoyer des événements vers des systèmes externes lorsqu’une action
+importante se produit.
+Les événements peuvent inclure :
+
+— la création d’un ticket ;
+
+— la modification d’un ticket ;
+
+— un changement de statut ;
+
+— la clôture d’un ticket.
+
+BF-INTEGRATION-003 – Intégration avec les outils CI/CD
+
+La plateforme doit pouvoir être intégrée à des outils d’intégration et de déploiement continus.
+Cette intégration peut permettre :
+
+— l’association d’un ticket à une modification de code ;
+
+— le suivi d’une version ;
+
+— la génération automatique d’événements ;
+
+— le suivi des déploiements.
+
+2.16 Synthèse des besoins fonctionnels
+
+L’analyse fonctionnelle de Mantis TT a permis d’identifier les principales fonctionnalités
+nécessaires au fonctionnement de la plateforme.
+Les besoins fonctionnels couvrent notamment :
+
+— l’authentification et la sécurité ;
+
+— la gestion des utilisateurs ;
+
+— la gestion des rôles et des permissions ;
+
+— la gestion des projets ;
+
+— la gestion des tickets ;
+
+— la gestion des workflows ;
+
+— la collaboration ;
+
+— les notifications ;
+
+— les tableaux de bord ;
+
+— les rapports ;
+
+— l’administration ;
+
+— l’audit et la traçabilité ;
+
+— les sauvegardes ;
+
+— les intégrations externes.
+
+Ces besoins constituent la base fonctionnelle du projet Mantis TT et serviront de référence
+pour la conception technique, la modélisation UML, l’architecture logicielle et la réalisation de
+la solution.
+
+32
+
+Chapitre 3
+
+Exigences non fonctionnelles
+
+Les exigences non fonctionnelles définissent les contraintes et les qualités attendues de la
+plateforme Mantis TT.
+Contrairement aux besoins fonctionnels, qui décrivent les services fournis par le système, les
+exigences non fonctionnelles précisent la manière dont ces services doivent être réalisés.
+Elles concernent notamment la sécurité, les performances, la disponibilité, la maintenabilité,
+la scalabilité et l’expérience utilisateur.
+
+3.1 Sécurité
+
+La sécurité constitue une exigence fondamentale de Mantis TT.
+La plateforme doit protéger les données, les comptes utilisateurs et les différentes
+fonctionnalités contre les accès non autorisés.
+
+3.1.1 RNF-SEC-001 – Authentification sécurisée
+
+L’accès aux fonctionnalités de la plateforme doit être contrôlé par un mécanisme
+d’authentification sécurisé.
+Les mots de passe ne doivent jamais être stockés en clair.
+Ils doivent être protégés à l’aide d’un mécanisme de hachage sécurisé.
+
+3.1.2 RNF-SEC-002 – Contrôle des autorisations
+
+Chaque opération réalisée par un utilisateur doit être contrôlée selon ses permissions.
+Le système doit empêcher un utilisateur d’accéder à une ressource ou d’effectuer une action
+pour laquelle il ne dispose pas des autorisations nécessaires.
+
+3.1.3 RNF-SEC-003 – Sécurisation des communications
+
+Les communications entre le client et le serveur doivent être protégées par un protocole
+sécurisé.
+Les échanges sensibles doivent notamment être protégés contre :
+
+— l’interception ;
+
+— la modification ;
+
+— l’usurpation d’identité.
+
+33
+
+Chapitre 3. Exigences non fonctionnelles
+
+3.2. Performance
+
+3.1.4 RNF-SEC-004 – Protection contre les vulnérabilités
+
+courantes
+
+La plateforme doit intégrer des mécanismes de protection contre les vulnérabilités courantes
+des applications web.
+Les risques à prendre en compte incluent notamment :
+
+— les injections ;
+— les attaques par force brute ;
+— les accès non autorisés ;
+— les attaques de type Cross-Site Scripting ;
+— les attaques de type Cross-Site Request Forgery.
+
+3.2 Performance
+
+La plateforme doit offrir un temps de réponse acceptable afin de garantir une expérience
+utilisateur fluide.
+
+3.2.1 RNF-PERF-001 – Temps de réponse
+
+Pour les opérations courantes, le système doit fournir une réponse dans un délai raisonnable.
+Les opérations concernées incluent notamment :
+
+— la consultation d’un ticket ;
+— la recherche ;
+— la création d’un ticket ;
+— la modification d’un ticket.
+
+3.2.2 RNF-PERF-002 – Optimisation des traitements
+
+Les traitements doivent être optimisés afin de limiter :
+
+— les temps d’attente ;
+— les accès inutiles à la base de données ;
+— la consommation excessive des ressources.
+
+3.2.3 RNF-PERF-003 – Pagination des données
+
+Les listes contenant un grand nombre d’éléments doivent utiliser un mécanisme de pagination.
+Cette règle concerne notamment :
+
+— les tickets ;
+— les utilisateurs ;
+— les projets ;
+— les journaux d’audit.
+
+3.3 Disponibilité
+
+La plateforme doit être conçue pour garantir un niveau de disponibilité adapté à son
+utilisation dans un environnement professionnel.
+
+34
+
+Chapitre 3. Exigences non fonctionnelles
+
+3.4. Scalabilité
+
+3.3.1 RNF-DISP-001 – Disponibilité
+
+Le système doit rester accessible pendant les périodes d’utilisation prévues.
+Les interruptions de service doivent être limitées autant que possible.
+
+3.3.2 RNF-DISP-002 – Gestion des erreurs
+
+En cas d’erreur, le système doit :
+
+— éviter l’arrêt complet de l’application ;
+
+— afficher un message compréhensible ;
+
+— enregistrer les détails techniques dans les journaux ;
+
+— préserver l’intégrité des données.
+
+3.4 Scalabilité
+
+Mantis TT doit être capable d’évoluer en fonction de l’augmentation du nombre
+d’utilisateurs, de projets et de tickets.
+
+3.4.1 RNF-SCAL-001 – Évolution du nombre d’utilisateurs
+
+L’architecture doit permettre d’augmenter progressivement le nombre d’utilisateurs sans
+nécessiter une refonte complète de l’application.
+
+3.4.2 RNF-SCAL-002 – Déploiement distribué
+
+La plateforme doit pouvoir être déployée dans une architecture distribuée.
+L’utilisation de conteneurs et d’une plateforme d’orchestration doit permettre de faciliter :
+
+— le déploiement ;
+
+— la montée en charge ;
+
+— la gestion des services ;
+
+— la disponibilité.
+
+3.5 Maintenabilité
+
+La solution doit être conçue afin de faciliter son évolution, sa correction et sa maintenance.
+
+3.5.1 RNF-MAINT-001 – Modularité
+
+L’application doit être organisée en modules fonctionnels clairement séparés.
+Cette organisation doit faciliter :
+
+— l’ajout de nouvelles fonctionnalités ;
+
+— la correction des erreurs ;
+
+— les tests ;
+
+— la maintenance.
+
+35
+
+Chapitre 3. Exigences non fonctionnelles
+
+3.6. Déploiement
+
+3.5.2 RNF-MAINT-002 – Qualité du code
+
+Le code source doit respecter des conventions de développement permettant d’améliorer sa
+lisibilité et sa maintenabilité.
+Les principes de conception et les bonnes pratiques de développement doivent être appliqués
+autant que possible.
+
+3.5.3 RNF-MAINT-003 – Documentation technique
+
+La solution doit être accompagnée d’une documentation technique permettant de
+comprendre :
+
+— l’architecture ;
+
+— l’installation ;
+
+— la configuration ;
+
+— le déploiement ;
+
+— les interfaces de programmation.
+
+3.6 Déploiement
+
+La solution doit permettre un déploiement reproductible et facilement maintenable.
+
+3.6.1 RNF-DEP-001 – Conteneurisation
+
+Les différents composants de la plateforme doivent pouvoir être exécutés dans des conteneurs.
+La conteneurisation permet d’assurer une meilleure homogénéité entre les environnements de
+développement, de test et de production.
+
+3.6.2 RNF-DEP-002 – Orchestration des conteneurs
+
+La solution doit pouvoir être déployée dans un environnement d’orchestration de conteneurs.
+L’orchestration doit faciliter :
+
+— la gestion des instances ;
+
+— la montée en charge ;
+
+— la découverte des services ;
+
+— la supervision.
+
+3.7 Expérience utilisateur
+
+L’interface doit être intuitive, cohérente et adaptée aux différents profils d’utilisateurs.
+
+3.7.1 RNF-UX-001 – Ergonomie
+
+L’interface doit permettre à un utilisateur de réaliser les opérations courantes de manière
+simple et compréhensible.
+
+36
+
+Chapitre 3. Exigences non fonctionnelles
+
+3.8. Compatibilité
+
+3.7.2 RNF-UX-002 – Adaptation aux écrans
+
+L’interface doit pouvoir s’adapter aux différentes tailles d’écran utilisées pour accéder à la
+plateforme.
+
+3.7.3 RNF-UX-003 – Accessibilité
+
+L’interface doit respecter autant que possible les bonnes pratiques d’accessibilité afin de
+faciliter son utilisation par différents profils d’utilisateurs.
+
+3.8 Compatibilité
+
+La plateforme doit être compatible avec les principaux environnements utilisés par les
+utilisateurs.
+
+3.8.1 RNF-COMPAT-001 – Compatibilité des navigateurs
+
+L’application doit fonctionner avec les navigateurs web modernes couramment utilisés dans
+l’environnement de l’organisation.
+
+37
+
+Conclusion du cahier des charges
+
+Le présent cahier des charges a permis de définir les principales exigences fonctionnelles et
+non fonctionnelles de la plateforme Mantis TT.
+L’analyse a permis d’identifier les fonctionnalités nécessaires à la gestion des utilisateurs, des
+projets, des tickets, des workflows, des notifications, des rapports et de l’administration.
+Les exigences non fonctionnelles ont également permis de définir les contraintes liées à la
+sécurité, aux performances, à la disponibilité, à la scalabilité et à la maintenabilité.
+Ces exigences constituent la base de référence pour les prochaines étapes du projet,
+notamment la conception de l’architecture technique, la modélisation UML, la conception de
+la base de données et la réalisation de la solution.
+
+38
+
+Chapitre 4
+
+Matrice de traçabilité des exigences
+
+La matrice de traçabilité permet d’assurer la correspondance entre les besoins identifiés, les
+acteurs concernés et les modules fonctionnels de la plateforme.
+Elle constitue un outil de contrôle permettant de vérifier que chaque besoin identifié dans
+l’analyse est pris en compte dans la conception de la solution.
+Cette matrice pourra également être utilisée dans les phases ultérieures du projet afin de
+suivre l’implémentation et les tests des fonctionnalités.
+
+39
+
+Référence
+BF-AUTH
+
+BF-USER
+
+BF-ROLE
+
+Table 4.1 – Matrice synthétique de traçabilité des exigences
+
+Exigence
+Authentification et accès sé-
+curisé
+Gestion des utilisateurs
+
+les
+
+Acteur principal Module concerné
+Tous
+teurs
+Administrateur
+
+Authentification
+
+utilisa-
+
+Gestion des utilisa-
+teurs
+Gestion des autorisa-
+tions
+Gestion des projets
+
+Gestion des rôles et permis-
+sions
+
+Administrateur
+
+BF-PROJECT Gestion des projets
+
+Responsable
+projet
+
+de
+
+BF-TICKET
+
+Création et suivi des tickets Tous
+
+les
+
+utilisa-
+
+Gestion des tickets
+
+BF-
+WORKFLOW
+BF-COMM
+
+BF-NOTIF
+
+BF-REPORT
+
+BF-ADMIN
+
+BF-AUDIT
+
+Gestion des statuts et tran-
+sitions
+Commentaires et collabora-
+tion
+Notifications et alertes
+
+Tableaux de bord et rap-
+ports
+Administration de la plate-
+forme
+Traçabilité des opérations
+
+BF-
+INTEGRATION
+RNF-SEC
+
+Communication avec des
+systèmes externes
+Sécurité de l’application
+
+/
+
+les
+
+utilisa-
+
+teurs autorisés
+Administrateur
+Responsable
+Tous
+teurs
+Tous
+teurs
+Responsable / Ma-
+nager
+Administrateur
+
+utilisa-
+
+les
+
+Workflow
+
+Collaboration
+
+Notifications
+
+Reporting
+
+Administration
+
+Administrateur
+Auditeur
+Système externe
+
+/
+
+Audit
+
+Intégration
+
+les
+
+utilisa-
+
+Sécurité
+
+4
+0
+
+RNF-PERF
+
+RNF-SCAL
+
+Performance et temps de ré-
+ponse
+Scalabilité de la plateforme Administrateur
+
+les
+
+utilisa-
+
+Architecture
+nique
+Infrastructure
+
+tech-
+
+Tous
+teurs
+Tous
+teurs
+
+système
+
+C
+h
+a
+p
+i
+t
+r
+e
+
+4
+.
+
+M
+a
+t
+r
+i
+c
+e
+
+d
+e
+
+t
+r
+a
+ç
+a
+b
+i
+l
+i
+t
+é
+
+d
+e
+s
+
+e
+x
+i
+g
+e
+n
+c
+e
+s
+
+Référence
+RNF-MAINT
+
+RNF-DEP
+
+Exigence
+Maintenabilité et évoluti-
+vité
+Déploiement et conteneuri-
+sation
+
+Acteur principal Module concerné
+Équipe technique
+
+Architecture logicielle
+
+Équipe technique
+
+DevOps / Infrastruc-
+ture
+
+C
+h
+a
+p
+i
+t
+r
+e
+
+4
+.
+
+M
+a
+t
+r
+i
+c
+e
+
+d
+e
+
+t
+r
+a
+ç
+a
+b
+i
+l
+i
+t
+é
+
+d
+e
+s
+
+e
+x
+i
+g
+e
+n
+c
+e
+s
+
+4
+1
+
+Chapitre 4. Matrice de traçabilité des exigences
+
+4.1. Priorisation des exigences
+
+4.1 Priorisation des exigences
+
+Les exigences identifiées sont classées selon leur niveau de priorité afin de faciliter la
+planification du développement.
+
+— Priorité élevée : fonctionnalités indispensables au fonctionnement de la plateforme ;
+
+— Priorité moyenne : fonctionnalités importantes pouvant être développées après le
+
+socle principal ;
+
+— Priorité faible : fonctionnalités complémentaires pouvant être ajoutées lors d’une
+
+évolution future.
+
+Table 4.2 – Priorisation des principaux modules
+
+Module
+Authentification
+Gestion des utilisateurs
+Gestion des projets
+Gestion des tickets
+
+Workflow
+Notifications
+
+Priorité Justification
+
+Élevée
+Élevée
+Élevée
+Élevée
+
+Accès sécurisé à la plateforme
+Gestion des acteurs du système
+Organisation des activités
+Fonctionnalité centrale de la pla-
+teforme
+Gestion du cycle de vie des tickets
+Moyenne Amélioration de la communica-
+
+Élevée
+
+Reporting
+
+Moyenne Analyse de l’activité et aide à la
+
+tion
+
+Intégrations externes
+
+Moyenne
+
+Fonctionnalités avancées
+
+Faible
+
+décision
+Interopérabilité avec les systèmes
+existants
+Évolutions futures de la plate-
+forme
+
+42
+
+Chapitre 5
+
+Périmètre du projet
+
+Cette section définit les fonctionnalités incluses dans le périmètre de la première version de
+Mantis TT ainsi que les évolutions envisagées pour les versions futures.
+La définition du périmètre permet de garantir une meilleure maîtrise du projet et d’assurer
+une cohérence entre les objectifs fonctionnels, les contraintes techniques et la durée du stage.
+
+5.1 Fonctionnalités incluses dans le périmètre initial
+
+La première version de Mantis TT doit se concentrer sur les fonctionnalités essentielles
+permettant de couvrir le cycle principal de gestion des tickets.
+
+— authentification des utilisateurs ;
+
+— gestion des utilisateurs ;
+
+— gestion des rôles et des permissions ;
+
+— création et gestion des projets ;
+
+— création et suivi des tickets ;
+
+— affectation des tickets ;
+
+— gestion des priorités et de la sévérité ;
+
+— gestion du cycle de vie des tickets ;
+
+— commentaires et collaboration ;
+
+— notifications principales ;
+
+— tableau de bord ;
+
+— suivi de l’historique des tickets ;
+
+— journalisation des opérations importantes.
+
+5.2 Fonctionnalités prévues pour les évolutions futures
+
+Certaines fonctionnalités pourront être ajoutées dans les versions futures de la plateforme.
+Ces fonctionnalités ne constituent pas une priorité pour la première version, mais elles doivent
+être prises en compte lors de la conception de l’architecture afin de garantir l’évolutivité de la
+solution.
+
+— gestion avancée des SLA ;
+
+— automatisation avancée des workflows ;
+
+— intégration avec des systèmes externes ;
+
+43
+
+Chapitre 5. Périmètre du projet
+
+5.3. Éléments hors périmètre
+
+— gestion des webhooks ;
+
+— intégration avec des outils CI/CD ;
+
+— rapports automatisés avancés ;
+
+— mécanismes avancés de sauvegarde et de restauration ;
+
+— analyse avancée des données ;
+
+— intégration complète avec une infrastructure Kubernetes.
+
+5.3 Éléments hors périmètre
+
+Les éléments suivants ne sont pas considérés comme prioritaires dans le cadre de la première
+version du projet :
+
+— le remplacement immédiat de l’ensemble des systèmes existants de l’organisation ;
+
+— la migration complète de toutes les données historiques ;
+
+— la mise en production définitive de la plateforme ;
+
+— le développement d’applications mobiles natives ;
+
+— la mise en place d’une infrastructure cloud complète ;
+
+— l’intégration de tous les systèmes externes de l’organisation.
+
+5.4 Vision d’évolution
+
+Mantis TT est conçu comme une plateforme évolutive.
+L’architecture doit permettre l’ajout progressif de nouvelles fonctionnalités sans remettre en
+cause les fonctionnalités existantes.
+La conception doit notamment prendre en compte :
+
+— la séparation des responsabilités ;
+
+— la modularité ;
+
+— l’utilisation d’interfaces clairement définies ;
+
+— la possibilité d’intégrer de nouveaux services ;
+
+— la capacité à faire évoluer l’infrastructure.
+
+5.5 Conclusion du périmètre
+
+La définition du périmètre permet de distinguer les fonctionnalités prioritaires de la première
+version de Mantis TT des évolutions futures.
+Cette approche permet de concentrer les efforts de développement sur les fonctionnalités
+essentielles tout en conservant une vision à long terme de la plateforme.
+La prochaine étape consiste à définir l’architecture technique répondant aux exigences
+fonctionnelles et non fonctionnelles identifiées dans le présent cahier des charges.
+
+44
+
+Chapitre 6
+
+Architecture générale de la solution
+
+La conception de Mantis TT repose sur une architecture moderne, modulaire et évolutive.
+L’architecture proposée sépare clairement les responsabilités entre l’interface utilisateur, la
+logique métier et la gestion des données.
+Cette séparation permet d’améliorer la maintenabilité, la sécurité et l’évolutivité de la
+plateforme.
+
+6.1 Vue générale de l’architecture
+
+Mantis TT repose sur une architecture client-serveur basée sur une API REST.
+L’utilisateur accède à la plateforme à travers une interface web développée avec Angular.
+Le frontend communique avec le backend à travers des services REST sécurisés.
+Le backend, développé avec Spring Boot, assure la gestion de la logique métier, de la sécurité
+et des accès aux données.
+Les données sont persistées dans une base de données PostgreSQL.
+
+45
+
+Chapitre 6. Architecture générale de la solution
+
+6.2. Architecture en couches
+
+Utilisateur
+
+HTTPS
+
+Frontend
+Angular
+
+HTTP / REST
+
+Backend
+Spring Boot
+API REST
+
+JPA / JDBC
+
+Base de données
+PostgreSQL
+
+Figure 6.1 – Architecture générale de Mantis TT
+
+6.2 Architecture en couches
+
+L’architecture de Mantis TT est organisée en plusieurs couches afin de séparer les
+responsabilités de l’application.
+
+6.2.1 Couche présentation
+
+La couche présentation constitue l’interface visible par les utilisateurs.
+Elle est développée avec Angular et est responsable de :
+
+— l’affichage des interfaces ;
+
+— la navigation ;
+
+— la saisie des données ;
+
+— la validation des formulaires ;
+
+— la communication avec l’API backend.
+
+6.2.2 Couche API
+
+La couche API constitue le point d’entrée des communications entre le frontend et le backend.
+Elle expose des endpoints REST permettant notamment :
+
+46
+
+Chapitre 6. Architecture générale de la solution 6.3. Organisation logique du backend
+
+— l’authentification ;
+
+— la gestion des utilisateurs ;
+
+— la gestion des projets ;
+
+— la gestion des tickets ;
+
+— la consultation des statistiques.
+
+6.2.3 Couche métier
+
+La couche métier contient les règles fonctionnelles de l’application.
+Elle est responsable notamment de :
+
+— la validation des opérations ;
+
+— la gestion du cycle de vie des tickets ;
+
+— l’application des règles métier ;
+
+— la gestion des workflows ;
+
+— le contrôle des autorisations.
+
+6.2.4 Couche d’accès aux données
+
+Cette couche assure la communication entre l’application et la base de données.
+Elle est responsable de :
+
+— la persistance des données ;
+
+— l’exécution des requêtes ;
+
+— la récupération des informations ;
+
+— la gestion des transactions.
+
+6.3 Organisation logique du backend
+
+Le backend est organisé selon une architecture modulaire inspirée des principes de séparation
+des responsabilités.
+
+— Controller : expose les endpoints REST ;
+
+— Service : contient la logique métier ;
+
+— Repository : assure l’accès aux données ;
+
+— Entity : représente les objets persistés ;
+
+— DTO : transporte les données entre les différentes couches ;
+
+— Security : gère l’authentification et les autorisations ;
+
+— Exception : centralise la gestion des erreurs ;
+
+— Config : contient les configurations de l’application.
+
+47
+
+Chapitre 6. Architecture générale de la solution
+
+6.4. Architecture de sécurité
+
+6.4 Architecture de sécurité
+
+La sécurité de Mantis TT repose sur un mécanisme d’authentification basé sur des tokens
+JWT.
+Lorsqu’un utilisateur s’authentifie correctement, le backend génère un token permettant
+d’identifier l’utilisateur lors des requêtes suivantes.
+
+Utilisateur
+
+Authentification
+
+Spring Security
+
+Génération du JWT
+
+Requête API
+
+JwtFilter
+
+Accès autorisé ou refusé
+
+Figure 6.2 – Architecture de sécurité basée sur JWT
+
+48
+
+Chapitre 6. Architecture générale de la solution
+
+6.5. Architecture de déploiement
+
+6.5 Architecture de déploiement
+
+Les différents composants de la solution peuvent être exécutés dans des conteneurs
+indépendants.
+Cette approche permet de garantir une meilleure isolation des services et une plus grande
+reproductibilité des environnements.
+
+49
+
+Chapitre 7
+
+Modèle conceptuel de la solution
+
+La conception du modèle de données constitue une étape importante dans la réalisation de
+Mantis TT.
+Elle permet d’identifier les principales entités du système, leurs responsabilités et les relations
+entre elles.
+Le modèle proposé est conçu afin de répondre aux besoins fonctionnels identifiés dans le
+cahier des charges tout en garantissant l’évolutivité de la solution.
+
+7.1 Entités principales
+
+Le système repose sur plusieurs entités principales représentant les objets métier de la
+plateforme.
+
+7.1.1 Utilisateur
+
+L’entité Utilisateur représente toute personne pouvant accéder à la plateforme.
+Un utilisateur peut appartenir à un ou plusieurs projets et disposer d’un rôle déterminant ses
+permissions.
+
+7.1.2 Rôle
+
+L’entité Rôle définit les droits et permissions associés à un utilisateur.
+La séparation entre utilisateurs et rôles permet d’appliquer un modèle de contrôle d’accès
+flexible.
+
+7.1.3 Projet
+
+L’entité Projet représente un espace de travail regroupant les tickets et les utilisateurs
+associés à une activité donnée.
+
+7.1.4 Ticket
+
+L’entité Ticket constitue l’élément central de la plateforme.
+Elle représente un problème, une demande, une tâche ou un incident nécessitant un suivi.
+
+7.1.5 Commentaire
+
+Un commentaire permet aux utilisateurs de communiquer autour d’un ticket et de conserver
+l’historique des échanges.
+
+50
+
+Chapitre 7. Modèle conceptuel de la solution
+
+7.2. Diagramme de classes métier
+
+7.1.6 Historique
+
+L’historique permet de conserver les modifications importantes effectuées sur un ticket.
+Il contribue à la traçabilité des opérations.
+
+7.1.7 Notification
+
+Une notification informe un utilisateur d’un événement important lié à un ticket ou à un
+projet.
+
+7.2 Diagramme de classes métier
+
+Le diagramme de classes permet de représenter la structure statique de la solution Mantis TT.
+Il présente les principales entités métier du système, leurs attributs ainsi que les relations
+entre elles.
+Ce diagramme constitue une base pour la conception du modèle de données et
+l’implémentation des entités JPA dans le backend Spring Boot.
+
+Figure 7.1 – Diagramme de classes métier de Mantis TT
+
+7.2.1 Relation entre utilisateurs et rôles
+
+Un utilisateur peut posséder plusieurs rôles et un même rôle peut être attribué à plusieurs
+utilisateurs.
+Cette relation plusieurs-à-plusieurs est représentée par une table d’association.
+
+7.2.2 Relation entre utilisateurs et projets
+
+Un utilisateur peut participer à plusieurs projets.
+De même, un projet peut regrouper plusieurs utilisateurs.
+Une table d’association permet de gérer cette relation.
+
+51
+
+Chapitre 7. Modèle conceptuel de la solution
+
+7.2. Diagramme de classes métier
+
+7.2.3 Relation entre projets et tickets
+
+Un projet peut contenir plusieurs tickets.
+Chaque ticket appartient à un projet principal.
+
+7.2.4 Relation entre tickets et commentaires
+
+Un ticket peut contenir plusieurs commentaires.
+Chaque commentaire est associé à un ticket et à l’utilisateur qui l’a créé.
+
+7.2.5 Relation entre tickets et historique
+
+Chaque modification importante d’un ticket doit pouvoir être enregistrée dans l’historique.
+Un ticket peut donc posséder plusieurs entrées d’historique.
+
+52
+
+Chapitre 8
+
+Conception de la base de données
+
+La base de données constitue un composant essentiel de la plateforme Mantis TT. Elle permet
+de stocker de manière structurée les informations relatives aux utilisateurs, aux projets, aux
+tickets et aux différentes opérations effectuées sur la plateforme.
+La conception de la base de données repose sur un modèle relationnel permettant d’assurer
+l’intégrité, la cohérence et la traçabilité des données.
+
+8.1 Principes de conception
+
+La conception de la base de données repose sur les principes suivants :
+
+— Intégrité des données : les relations entre les différentes entités doivent être
+
+cohérentes ;
+
+— Normalisation : les données doivent être organisées afin de limiter la redondance ;
+— Traçabilité : les opérations importantes doivent pouvoir être historisées ;
+— Sécurité : les informations sensibles doivent être protégées ;
+— Évolutivité : la structure doit permettre l’ajout de nouvelles fonctionnalités.
+
+8.2 Cycle de vie d’un ticket
+
+Le ticket constitue l’élément central de la plateforme Mantis TT. Son cycle de vie permet de
+suivre l’évolution d’une anomalie, d’une demande ou d’une tâche depuis sa création jusqu’à sa
+résolution et sa clôture.
+Le workflow proposé repose sur plusieurs états permettant de représenter les différentes étapes
+du traitement d’un ticket.
+
+8.2.1 États principaux du ticket
+
+Le cycle de vie d’un ticket comprend principalement les états suivants :
+
+— NEW : le ticket vient d’être créé et n’a pas encore été pris en charge ;
+— ASSIGNED : le ticket a été affecté à un utilisateur responsable de son traitement ;
+— IN_PROGRESS : le traitement du ticket est en cours ;
+— RESOLVED : une solution a été proposée ou le problème a été corrigé ;
+— CLOSED : la résolution a été validée et le ticket est clôturé ;
+— REOPENED : le ticket a été rouvert lorsque la solution proposée n’est pas
+
+satisfaisante.
+
+53
+
+Chapitre 8. Conception de la base de données
+
+8.3. Modèle logique de données
+
+Figure 8.1 – Cycle de vie d’un ticket dans Mantis TT
+
+8.3 Modèle logique de données
+
+Le modèle logique de données permet de traduire le modèle conceptuel en une structure
+relationnelle adaptée à l’implémentation de la base de données.
+Il précise les principales tables du système, leurs attributs ainsi que les relations entre les
+différentes entités.
+La conception proposée respecte les principes de normalisation et permet d’assurer l’intégrité
+et la cohérence des données.
+
+54
+
+Chapitre 8. Conception de la base de données
+
+8.4. Tables principales
+
+8.4 Tables principales
+
+Le modèle logique de données de Mantis TT repose sur plusieurs tables principales
+permettant de gérer les utilisateurs, les rôles, les projets, les tickets ainsi que les différentes
+opérations associées.
+Les principales tables identifiées sont les suivantes :
+
+— users : gestion des utilisateurs ;
+
+— roles : gestion des rôles ;
+
+— user_roles : association entre les utilisateurs et les rôles ;
+
+— projects : gestion des projets ;
+
+— project_members : association entre les utilisateurs et les projets ;
+
+— tickets : gestion des tickets ;
+
+— comments : gestion des commentaires ;
+
+— ticket_history : traçabilité des modifications ;
+
+— attachments : gestion des pièces jointes ;
+
+— notifications : gestion des notifications.
+
+8.5 Table des utilisateurs : users
+
+La table users contient les informations relatives aux utilisateurs de la plateforme.
+
+Table 8.1 – Structure de la table users
+
+Attribut
+id
+username
+email
+password_hash
+first_name
+last_name
+status
+created_at
+updated_at
+
+Description
+Identifiant unique de l’utilisateur
+
+Type
+BIGSERIAL
+VARCHAR(100) Nom d’utilisateur unique
+VARCHAR(255) Adresse électronique unique
+VARCHAR(255) Mot de passe haché
+VARCHAR(100) Prénom de l’utilisateur
+VARCHAR(100) Nom de famille
+État du compte
+VARCHAR(20)
+Date de création du compte
+TIMESTAMP
+Date de dernière modification
+TIMESTAMP
+
+8.6 Table des rôles : roles
+
+La table roles définit les rôles disponibles dans la plateforme.
+Chaque rôle permet de regrouper un ensemble de permissions associées aux utilisateurs.
+
+Table 8.2 – Structure de la table roles
+
+Attribut
+id
+name
+description
+
+Type
+BIGSERIAL
+VARCHAR(50) Nom unique du rôle
+Description du rôle
+TEXT
+
+Description
+Identifiant unique du rôle
+
+55
+
+Chapitre 8. Conception de la base de données
+
+8.7. Table d’association utilisateur-rôle : user_roles
+
+8.7 Table d’association utilisateur-rôle : user_roles
+
+La table user_roles permet de représenter la relation plusieurs-à-plusieurs entre les
+utilisateurs et les rôles.
+Un utilisateur peut posséder plusieurs rôles et un même rôle peut être attribué à plusieurs
+utilisateurs.
+
+Table 8.3 – Structure de la table user_roles
+
+Attribut
+user_id
+role_id
+
+Type
+BIGINT
+BIGINT
+
+Description
+Clé étrangère vers users
+Clé étrangère vers roles
+
+La clé primaire est composée des deux attributs :
+
+(user_id, role_id)
+
+8.8 Table des projets : projects
+
+La table projects représente les projets gérés dans la plateforme.
+
+Table 8.4 – Structure de la table projects
+
+Attribut
+id
+name
+identifier
+description
+status
+created_at
+updated_at
+
+Description
+Identifiant unique du projet
+
+Type
+BIGSERIAL
+VARCHAR(150) Nom du projet
+VARCHAR(50)
+TEXT
+VARCHAR(20)
+TIMESTAMP
+TIMESTAMP
+
+Identifiant unique du projet
+Description du projet
+État du projet
+Date de création
+Date de modification
+
+8.9 Table des membres du projet : project_members
+
+La table project_members permet d’associer les utilisateurs aux projets.
+Cette table matérialise une relation plusieurs-à-plusieurs.
+
+Table 8.5 – Structure de la table project_members
+
+Attribut
+project_id
+user_id
+joined_at
+
+Type
+BIGINT
+BIGINT
+TIMESTAMP
+
+Description
+Clé étrangère vers projects
+Clé étrangère vers users
+Date d’adhésion au projet
+
+La clé primaire est composée de :
+
+(project_id, user_id)
+
+56
+
+Chapitre 8. Conception de la base de données
+
+8.10. Table des tickets : tickets
+
+8.10 Table des tickets : tickets
+
+La table tickets constitue le cœur fonctionnel de la plateforme Mantis TT.
+Elle contient les informations relatives aux anomalies, demandes, tâches et incidents suivis
+dans les projets.
+
+Table 8.6 – Structure de la table tickets
+
+Attribut
+id
+project_id
+reporter_id
+assignee_id
+title
+description
+status
+priority
+severity
+created_at
+updated_at
+resolved_at
+closed_at
+
+Description
+Identifiant unique du ticket
+Projet associé au ticket
+Utilisateur ayant créé le ticket
+Utilisateur chargé du traitement
+
+Type
+BIGSERIAL
+BIGINT
+BIGINT
+BIGINT
+VARCHAR(255) Titre du ticket
+TEXT
+VARCHAR(30)
+VARCHAR(20) Niveau de priorité
+VARCHAR(20) Niveau de sévérité
+TIMESTAMP
+TIMESTAMP
+TIMESTAMP
+TIMESTAMP
+
+Date de création
+Date de modification
+Date de résolution
+Date de clôture
+
+Description détaillée
+État actuel du ticket
+
+8.11 Table des commentaires : comments
+
+La table comments permet aux utilisateurs de communiquer autour d’un ticket.
+
+Table 8.7 – Structure de la table comments
+
+Attribut
+id
+ticket_id
+author_id
+content
+created_at
+updated_at
+
+Type
+BIGSERIAL
+BIGINT
+BIGINT
+TEXT
+TIMESTAMP
+TIMESTAMP
+
+Description
+Identifiant unique du commentaire
+Ticket concerné
+Auteur du commentaire
+Contenu du commentaire
+Date de création
+Date de modification
+
+8.12 Table de l’historique : ticket_history
+
+La table ticket_history permet de conserver la trace des modifications effectuées sur les
+tickets.
+
+57
+
+Chapitre 8. Conception de la base de données8.13. Table des pièces jointes : attachments
+
+Table 8.8 – Structure de la table ticket_history
+
+Attribut
+id
+ticket_id
+changed_by
+
+field_name
+old_value
+new_value
+changed_at
+
+Type
+BIGSERIAL
+BIGINT
+BIGINT
+
+Description
+Identifiant unique de l’entrée
+Ticket concerné
+Utilisateur ayant effectué la modifica-
+tion
+VARCHAR(100) Nom du champ modifié
+TEXT
+TEXT
+TIMESTAMP
+
+Ancienne valeur
+Nouvelle valeur
+Date de modification
+
+8.13 Table des pièces jointes : attachments
+
+La table attachments permet d’associer des fichiers aux tickets.
+
+Table 8.9 – Structure de la table attachments
+
+Attribut
+id
+ticket_id
+uploaded_by
+file_name
+file_path
+file_type
+file_size
+uploaded_at
+
+Description
+Identifiant unique du fichier
+Ticket associé
+Utilisateur ayant ajouté le fichier
+
+Type
+BIGSERIAL
+BIGINT
+BIGINT
+VARCHAR(255) Nom du fichier
+VARCHAR(500) Chemin de stockage
+VARCHAR(100) Type MIME du fichier
+BIGINT
+TIMESTAMP
+
+Taille du fichier
+Date d’ajout
+
+8.14 Table des notifications : notifications
+
+La table notifications permet d’informer les utilisateurs des événements importants de la
+plateforme.
+
+Table 8.10 – Structure de la table notifications
+
+Attribut
+id
+user_id
+title
+message
+is_read
+created_at
+
+Description
+Type
+Identifiant unique de la notification
+BIGSERIAL
+BIGINT
+Utilisateur destinataire
+VARCHAR(255) Titre de la notification
+TEXT
+BOOLEAN
+TIMESTAMP
+
+Contenu de la notification
+Indique si elle a été lue
+Date de création
+
+8.15 Diagramme du modèle logique de données
+
+Le diagramme suivant présente les principales tables de la base de données ainsi que les
+relations entre elles.
+
+58
+
+Chapitre 8. Conception de la base de données
+
+8.16. Relations entre les tables
+
+Figure 8.2 – Modèle logique de données de Mantis TT
+
+8.16 Relations entre les tables
+
+La table users constitue une entité centrale du modèle. Elle est reliée aux rôles, aux projets,
+aux tickets, aux commentaires, à l’historique et aux notifications.
+La relation entre les utilisateurs et les rôles est de type plusieurs-à-plusieurs et est
+matérialisée par la table d’association user_roles.
+De même, la relation entre les utilisateurs et les projets est gérée par la table
+project_members.
+Chaque projet peut contenir plusieurs tickets. Chaque ticket est associé à un rapporteur et
+peut être affecté à un utilisateur.
+Les commentaires, les pièces jointes et les entrées d’historique sont associés aux tickets afin de
+permettre la collaboration et la traçabilité des opérations.
+
+8.17 Contraintes et règles d’intégrité
+
+La conception de la base de données doit garantir la cohérence, l’intégrité et la fiabilité des
+données manipulées par la plateforme Mantis TT.
+Pour cela, plusieurs contraintes sont définies au niveau du modèle relationnel. Ces contraintes
+permettent notamment d’identifier de manière unique les enregistrements, de maintenir les
+relations entre les tables et de contrôler la validité des valeurs enregistrées.
+
+8.17.1 Clés primaires
+
+Chaque table possède une clé primaire permettant d’identifier de manière unique chaque
+enregistrement.
+
+59
+
+Chapitre 8. Conception de la base de données
+
+8.17. Contraintes et règles d’intégrité
+
+Les principales clés primaires sont les suivantes :
+
+Table 8.11 – Clés primaires des principales tables
+
+Table
+users
+roles
+projects
+tickets
+comments
+ticket_history
+attachments
+notifications
+
+Clé primaire
+id
+id
+id
+id
+id
+id
+id
+id
+
+— user_roles : (user_id, role_id) ;
+— project_members : (project_id, user_id).
+
+8.17.2 Clés étrangères
+
+Les clés étrangères permettent de maintenir les relations entre les différentes tables de la base
+de données.
+
+Table 8.12 – Principales clés étrangères
+
+Table
+user_roles
+user_roles
+project_members
+project_members
+tickets
+tickets
+tickets
+comments
+comments
+ticket_history
+ticket_history
+attachments
+attachments
+notifications
+
+Attribut
+user_id
+role_id
+project_id
+user_id
+project_id
+reporter_id
+assignee_id
+ticket_id
+author_id
+ticket_id
+changed_by
+ticket_id
+uploaded_by
+user_id
+
+Référence
+users(id)
+roles(id)
+projects(id)
+users(id)
+projects(id)
+users(id)
+users(id)
+tickets(id)
+users(id)
+tickets(id)
+users(id)
+tickets(id)
+users(id)
+users(id)
+
+8.17.3 Contraintes d’unicité
+
+Certaines données doivent être uniques afin d’éviter les doublons dans le système.
+Les contraintes d’unicité suivantes sont définies :
+
+— le nom d’utilisateur doit être unique ;
+— l’adresse électronique doit être unique ;
+— le nom d’un rôle doit être unique ;
+— l’identifiant d’un projet doit être unique ;
+— un utilisateur ne peut pas être associé plusieurs fois au même rôle ;
+— un utilisateur ne peut pas être ajouté plusieurs fois au même projet.
+
+60
+
+Chapitre 8. Conception de la base de données
+
+8.18. Règles métier
+
+8.17.4 Contraintes de validité
+
+Des contraintes de validité sont également appliquées aux données afin de garantir leur
+cohérence.
+Les principales règles sont les suivantes :
+
+— un ticket doit obligatoirement appartenir à un projet ;
+
+— un ticket doit obligatoirement posséder un titre ;
+
+— un ticket doit obligatoirement posséder un rapporteur ;
+
+— un ticket peut ne pas être affecté à un utilisateur lors de sa création ;
+
+— un commentaire doit obligatoirement être associé à un ticket ;
+
+— une notification doit obligatoirement être associée à un utilisateur ;
+
+— les dates de résolution et de clôture peuvent être nulles tant que le ticket n’est pas dans
+
+l’état correspondant.
+
+8.18 Règles métier
+
+Les règles métier définissent les comportements fonctionnels que la plateforme doit respecter.
+
+8.18.1 Règles relatives aux utilisateurs
+
+— Chaque utilisateur possède un compte unique.
+
+— Un utilisateur peut posséder plusieurs rôles.
+
+— Un compte désactivé ne peut pas accéder aux fonctionnalités protégées de la plateforme.
+
+8.18.2 Règles relatives aux projets
+
+— Un projet peut contenir plusieurs membres.
+
+— Un projet peut contenir plusieurs tickets.
+
+— Seuls les utilisateurs autorisés peuvent accéder aux informations d’un projet.
+
+8.18.3 Règles relatives aux tickets
+
+— Tout ticket doit être associé à un projet.
+
+— Tout ticket doit être créé par un utilisateur identifié.
+
+— Un ticket peut être affecté à un utilisateur responsable.
+
+— Toute modification importante d’un ticket doit être enregistrée dans son historique.
+
+— Un ticket résolu peut être rouvert si la résolution est jugée insuffisante.
+
+— Un ticket clôturé représente une résolution validée.
+
+8.19 Règles de transition des tickets
+
+Le changement de statut d’un ticket est soumis à des règles de transition permettant de
+garantir la cohérence du workflow.
+
+61
+
+Chapitre 8. Conception de la base de données
+
+8.20. Conclusion
+
+Table 8.13 – Transitions possibles des tickets
+
+État initial
+NEW
+ASSIGNED
+IN_PROGRESS
+RESOLVED
+RESOLVED
+REOPENED
+
+État suivant
+ASSIGNED
+IN_PROGRESS
+RESOLVED
+CLOSED
+REOPENED
+IN_PROGRESS
+
+Condition
+Un utilisateur est affecté
+Le traitement commence
+Une solution est proposée
+La résolution est validée
+La résolution est rejetée
+Le traitement reprend
+
+8.20 Conclusion
+
+La conception du modèle de données a permis d’identifier les principales entités nécessaires au
+fonctionnement de la plateforme Mantis TT.
+Le modèle proposé couvre la gestion des utilisateurs, des rôles, des projets, des tickets, des
+commentaires, des pièces jointes, de l’historique et des notifications.
+Les contraintes d’intégrité et les règles métier définies garantissent la cohérence des données et
+fournissent une base solide pour l’implémentation de la base PostgreSQL ainsi que des entités
+JPA du backend Spring Boot.
+
+62
+
+Chapitre 9
+
+Spécification des besoins fonctionnels
+
+9.1
+
+Introduction
+
+Cette partie présente les besoins fonctionnels de la plateforme Mantis TT.
+L’objectif est d’identifier de manière précise les fonctionnalités attendues par les différents
+acteurs du système et de définir le périmètre fonctionnel de la solution.
+Les besoins identifiés constituent la base de la conception, du développement et de la
+validation de la plateforme.
+
+9.2
+
+Identification des acteurs
+
+La plateforme Mantis TT est utilisée par plusieurs catégories d’acteurs ayant des
+responsabilités et des niveaux d’accès différents.
+
+Table 9.1 – Acteurs du système
+
+Acteur
+Administrateur
+
+Description
+Gère les utilisateurs, les rôles et la configuration
+globale de la plateforme.
+Responsable de projet Gère les projets, les membres et le suivi global des
+
+Développeur
+
+Rapporteur
+Consultant
+
+tickets.
+Analyse, traite et met à jour les tickets qui lui sont
+affectés.
+Crée des tickets et suit l’évolution de ses demandes.
+Consulte les projets et les tickets selon ses autori-
+sations.
+
+63
+
+Chapitre 10
+
+Spécification des besoins fonctionnels
+
+10.1
+
+Introduction
+
+Cette partie présente les besoins fonctionnels de la plateforme Mantis TT.
+L’objectif est d’identifier de manière précise les fonctionnalités attendues par les différents
+acteurs du système et de définir le périmètre fonctionnel de la solution.
+Les besoins identifiés constituent la base de la conception, du développement et de la
+validation de la plateforme.
+
+10.2
+
+Identification des acteurs
+
+La plateforme Mantis TT est utilisée par plusieurs catégories d’acteurs ayant des
+responsabilités et des niveaux d’accès différents.
+
+Table 10.1 – Acteurs du système
+
+Acteur
+Administrateur
+
+Description
+Gère les utilisateurs, les rôles et la configuration
+globale de la plateforme.
+Responsable de projet Gère les projets, les membres et le suivi global des
+
+Développeur
+
+Rapporteur
+Consultant
+
+tickets.
+Analyse, traite et met à jour les tickets qui lui sont
+affectés.
+Crée des tickets et suit l’évolution de ses demandes.
+Consulte les projets et les tickets selon ses autori-
+sations.
+
+10.3 Besoins fonctionnels
+
+Les besoins fonctionnels décrivent les services que la plateforme doit fournir à ses utilisateurs.
+Ils sont organisés par domaine fonctionnel afin de faciliter leur analyse et leur traçabilité.
+
+64
+
+Chapitre 10. Spécification des besoins fonctionnels
+
+10.3. Besoins fonctionnels
+
+10.3.1 Gestion des utilisateurs
+
+Table 10.2 – Besoins fonctionnels liés à la gestion des utilisateurs
+
+ID
+BF-01
+
+BF-02
+
+BF-03
+
+BF-04
+
+BF-05
+
+Besoin fonctionnel
+L’administrateur doit pouvoir créer un utili-
+sateur.
+L’administrateur doit pouvoir modifier les in-
+formations d’un utilisateur.
+L’administrateur doit pouvoir désactiver un
+compte utilisateur.
+Le système doit permettre l’authentification
+des utilisateurs.
+Le système doit gérer les rôles et les permis-
+sions.
+
+Priorité
+Haute
+
+Haute
+
+Haute
+
+Critique
+
+Critique
+
+10.3.2 Gestion des projets
+
+Table 10.3 – Besoins fonctionnels liés à la gestion des projets
+
+ID
+BF-06
+BF-07
+
+BF-08
+
+BF-09
+
+BF-10
+
+Priorité
+
+Besoin fonctionnel
+Le responsable doit pouvoir créer un projet. Haute
+Haute
+Le responsable doit pouvoir modifier les in-
+formations d’un projet.
+Le responsable doit pouvoir ajouter des
+membres à un projet.
+Le système doit permettre de consulter les
+projets autorisés.
+Le responsable doit pouvoir archiver un pro-
+jet.
+
+Haute
+
+Haute
+
+Moyenne
+
+65
+
+Chapitre 10. Spécification des besoins fonctionnels
+
+10.3. Besoins fonctionnels
+
+10.3.3 Gestion des tickets
+
+Table 10.4 – Besoins fonctionnels liés à la gestion des tickets
+
+ID
+BF-11
+
+BF-12
+
+BF-13
+
+BF-14
+
+BF-15
+
+BF-16
+BF-17
+
+BF-18
+
+BF-19
+
+BF-20
+
+Priorité
+Critique
+
+Haute
+
+Haute
+
+Besoin fonctionnel
+Un utilisateur autorisé doit pouvoir créer un
+ticket.
+Le système doit permettre de définir la prio-
+rité d’un ticket.
+Le système doit permettre de définir la sévé-
+rité d’un ticket.
+Un responsable doit pouvoir affecter un ti-
+cket à un utilisateur.
+Un utilisateur autorisé doit pouvoir modifier
+un ticket.
+Le système doit gérer le cycle de vie du ticket. Critique
+Le système doit permettre de rechercher et
+filtrer les tickets.
+Le système doit permettre de consulter l’his-
+torique d’un ticket.
+Le système doit permettre de clôturer un ti-
+cket résolu.
+Le système doit permettre de rouvrir un ti-
+cket clôturé ou résolu selon les permissions.
+
+Critique
+
+Haute
+
+Haute
+
+Haute
+
+Haute
+
+Haute
+
+10.3.4 Collaboration autour des tickets
+
+Table 10.5 – Besoins fonctionnels liés à la collaboration
+
+ID
+BF-21
+
+BF-22
+
+BF-23
+
+BF-24
+
+Besoin fonctionnel
+Un utilisateur autorisé doit pouvoir ajouter
+un commentaire à un ticket.
+Un utilisateur doit pouvoir consulter les com-
+mentaires d’un ticket.
+Un utilisateur autorisé doit pouvoir joindre
+un fichier à un ticket.
+Le système doit conserver l’historique des
+modifications.
+
+Priorité
+Haute
+
+Haute
+
+Moyenne
+
+Critique
+
+66
+
+Chapitre 10. Spécification des besoins fonctionnels10.4. Synthèse des besoins fonctionnels
+
+10.3.5 Notifications
+
+Table 10.6 – Besoins fonctionnels liés aux notifications
+
+ID
+BF-25
+
+BF-26
+
+BF-27
+
+BF-28
+
+Besoin fonctionnel
+Le système doit notifier un utilisateur lors de
+l’affectation d’un ticket.
+Le système doit notifier le rapporteur lors
+d’une modification importante.
+L’utilisateur doit pouvoir consulter ses noti-
+fications.
+L’utilisateur doit pouvoir marquer une noti-
+fication comme lue.
+
+Priorité
+Haute
+
+Haute
+
+Moyenne
+
+Basse
+
+10.4 Synthèse des besoins fonctionnels
+
+Les besoins fonctionnels identifiés peuvent être regroupés selon les principaux modules de la
+plateforme.
+
+Table 10.7 – Synthèse des besoins fonctionnels
+
+Module
+
+Gestion des utilisateurs
+Gestion des projets
+Gestion des tickets
+Collaboration
+Notifications
+Total
+
+de
+
+Nombre
+besoins
+5
+5
+10
+4
+4
+28
+
+10.5 Diagramme de cas d’utilisation global
+
+Le diagramme de cas d’utilisation global présente les principales fonctionnalités de la
+plateforme Mantis TT ainsi que les interactions entre les différents acteurs du système.
+Chaque acteur dispose d’un ensemble de fonctionnalités correspondant à ses responsabilités et
+à ses permissions.
+
+67
+
+Chapitre 10. Spécification des besoins fonctionnels
+
+10.5. Diagramme de cas d’utilisation global
+
+68
+
+Figure 10.1 – Diagramme de cas d’utilisation global de Mantis TT
+
+Chapitre 10. Spécification des besoins fonctionnels
+
+10.6. Gestion des tickets
+
+10.6 Gestion des tickets
+
+La gestion des tickets constitue le cœur fonctionnel de la plateforme Mantis TT.
+Elle permet aux utilisateurs autorisés de signaler, consulter, modifier, affecter et suivre les
+tickets tout au long de leur cycle de vie.
+Les responsabilités sont réparties entre plusieurs acteurs :
+
+— le rapporteur crée et suit les tickets ;
+
+— le développeur analyse et traite les tickets qui lui sont affectés ;
+
+— le responsable de projet assure la supervision et l’affectation des tickets.
+
+69
+
+Chapitre 10. Spécification des besoins fonctionnels
+
+10.6. Gestion des tickets
+
+Figure 10.2 – Diagramme de cas d’utilisation de la gestion des tickets
+
+70
+
+Chapitre 10. Spécification des besoins fonctionnels
+
+10.6. Gestion des tickets
+
+10.6.1 UC-01 : Créer un ticket
+
+Table 10.8 – Description du cas d’utilisation « Créer un ticket »
+
+Élément
+Identifiant
+Nom
+Acteur principal
+Acteurs secondaires
+Objectif
+
+Précondition
+
+Postcondition
+
+Description
+UC-01
+Créer un ticket
+Rapporteur
+Responsable de projet, Développeur
+Signaler un problème, une anomalie ou une de-
+mande d’évolution.
+L’utilisateur est authentifié et possède les permis-
+sions nécessaires.
+Le ticket est enregistré dans le système avec le sta-
+tut NEW.
+
+Scénario nominal
+
+1. L’utilisateur accède à la fonctionnalité de création d’un ticket.
+
+2. Le système affiche le formulaire de création.
+
+3. L’utilisateur sélectionne le projet concerné.
+
+4. L’utilisateur saisit le titre du ticket.
+
+5. L’utilisateur saisit la description du problème ou de la demande.
+
+6. L’utilisateur définit la priorité.
+
+7. L’utilisateur définit la sévérité.
+
+8. L’utilisateur peut ajouter une pièce jointe.
+
+9. L’utilisateur valide le formulaire.
+
+10. Le système vérifie les données saisies.
+
+11. Le système crée le ticket.
+
+12. Le système attribue automatiquement le statut NEW.
+
+13. Le système confirme la création du ticket.
+
+Scénarios alternatifs
+
+— Si un champ obligatoire est vide, le système affiche un message d’erreur.
+
+— Si l’utilisateur ne possède pas les permissions nécessaires, la création est refusée.
+
+— Si le fichier joint dépasse la taille maximale autorisée, le fichier est refusé.
+
+— En cas d’erreur technique, le ticket n’est pas créé et un message explicatif est affiché.
+
+71
+
+Chapitre 10. Spécification des besoins fonctionnels
+
+10.6. Gestion des tickets
+
+10.6.2 UC-02 : Consulter un ticket
+
+Table 10.9 – Description du cas d’utilisation « Consulter un ticket »
+
+Élément
+Identifiant
+Nom
+Acteur principal
+Objectif
+
+Précondition
+
+Postcondition
+
+Description
+UC-02
+Consulter un ticket
+Utilisateur autorisé
+Consulter les informations détaillées et l’état
+d’avancement d’un ticket.
+L’utilisateur est authentifié et possède les droits
+d’accès au projet concerné.
+Les informations du ticket sont affichées à l’utili-
+sateur.
+
+Scénario nominal
+
+1. L’utilisateur accède à la liste des tickets.
+2. Le système affiche les tickets accessibles à l’utilisateur.
+3. L’utilisateur sélectionne un ticket.
+4. Le système vérifie les droits d’accès de l’utilisateur.
+5. Le système récupère les informations détaillées du ticket.
+6. Le système affiche les informations du ticket.
+7. L’utilisateur peut consulter son statut, sa priorité, sa sévérité et son responsable.
+8. L’utilisateur peut consulter les commentaires associés au ticket.
+9. L’utilisateur peut consulter l’historique des modifications.
+10. Le système affiche les éventuelles pièces jointes associées.
+
+Scénarios alternatifs
+
+— Si le ticket n’existe pas, le système affiche un message d’erreur.
+— Si l’utilisateur ne possède pas les droits nécessaires, l’accès au ticket est refusé.
+— Si le ticket a été supprimé, le système informe l’utilisateur que la ressource n’est plus
+
+disponible.
+
+— En cas d’erreur technique, le système affiche un message d’erreur approprié.
+
+10.6.3 UC-03 : Modifier un ticket
+
+Table 10.10 – Description du cas d’utilisation « Modifier un ticket »
+
+Élément
+Identifiant
+Nom
+Acteur principal
+Objectif
+Précondition
+
+Postcondition
+
+Description
+UC-03
+Modifier un ticket
+Utilisateur autorisé
+Mettre à jour les informations d’un ticket.
+Le ticket existe et l’utilisateur possède les permis-
+sions nécessaires.
+Les modifications sont enregistrées et ajoutées à
+l’historique.
+
+72
+
+Chapitre 10. Spécification des besoins fonctionnels
+
+10.6. Gestion des tickets
+
+Scénario nominal
+
+1. L’utilisateur consulte un ticket.
+
+2. L’utilisateur sélectionne l’option de modification.
+
+3. Le système affiche les informations modifiables.
+
+4. L’utilisateur modifie les informations souhaitées.
+
+5. L’utilisateur valide les modifications.
+
+6. Le système vérifie les données saisies.
+
+7. Le système enregistre les modifications.
+
+8. Le système crée une entrée dans l’historique du ticket.
+
+9. Le système confirme la modification.
+
+Scénarios alternatifs
+
+— Si les données saisies sont invalides, le système refuse la modification.
+
+— Si l’utilisateur n’est pas autorisé, l’opération est refusée.
+
+— Si le ticket n’existe plus, la modification ne peut pas être effectuée.
+
+10.6.4 UC-04 : Affecter un ticket
+
+Table 10.11 – Description du cas d’utilisation « Affecter un ticket »
+
+Élément
+Identifiant
+Nom
+Acteur principal
+Objectif
+
+Précondition
+
+Postcondition
+
+Description
+UC-04
+Affecter un ticket
+Responsable de projet
+Affecter un ticket à un membre compétent du pro-
+jet.
+Le ticket existe et l’utilisateur sélectionné appar-
+tient au projet.
+Le ticket est associé à l’utilisateur sélectionné.
+
+Scénario nominal
+
+1. Le responsable consulte la liste des tickets.
+
+2. Le responsable sélectionne un ticket.
+
+3. Le responsable choisit l’option d’affectation.
+
+4. Le système affiche les membres du projet.
+
+5. Le responsable sélectionne un utilisateur.
+
+6. Le responsable confirme l’affectation.
+
+7. Le système associe le ticket à l’utilisateur sélectionné.
+
+8. Le système modifie éventuellement le statut du ticket en ASSIGNED.
+
+9. Le système enregistre l’opération dans l’historique.
+
+10. Le système notifie l’utilisateur affecté.
+
+73
+
+Chapitre 10. Spécification des besoins fonctionnels
+
+10.6. Gestion des tickets
+
+Scénarios alternatifs
+
+— Si l’utilisateur sélectionné n’appartient pas au projet, l’affectation est refusée.
+
+— Si le ticket est déjà clôturé, l’affectation peut être interdite selon les règles métier.
+
+— Si l’utilisateur n’a pas les permissions nécessaires, l’opération est refusée.
+
+10.6.5 UC-05 : Résoudre un ticket
+
+Table 10.12 – Description du cas d’utilisation « Résoudre un ticket »
+
+Élément
+Identifiant
+Nom
+Acteur principal
+Objectif
+
+Précondition
+Postcondition
+
+Description
+UC-05
+Résoudre un ticket
+Développeur
+Signaler que le traitement du ticket est terminé et
+proposer une résolution.
+Le ticket est en cours de traitement.
+Le ticket passe à l’état RESOLVED.
+
+Scénario nominal
+
+1. Le développeur consulte un ticket en cours de traitement.
+
+2. Le développeur analyse le problème.
+
+3. Le développeur applique une solution.
+
+4. Le développeur décrit la solution apportée.
+
+5. Le développeur sélectionne l’action « Résoudre ».
+
+6. Le système vérifie que l’utilisateur possède les permissions nécessaires.
+
+7. Le système modifie le statut du ticket en RESOLVED.
+
+8. Le système enregistre la date de résolution.
+
+9. Le système ajoute la modification à l’historique.
+
+10. Le système notifie les utilisateurs concernés.
+
+Scénarios alternatifs
+
+— Si le ticket n’est pas en cours de traitement, la résolution peut être refusée.
+
+— Si aucune information de résolution n’est fournie, le système peut demander une
+
+justification.
+
+— Si l’utilisateur ne possède pas les permissions nécessaires, l’opération est refusée.
+
+74
+
+Chapitre 10. Spécification des besoins fonctionnels
+
+10.6. Gestion des tickets
+
+10.6.6 UC-06 : Clôturer un ticket
+
+Table 10.13 – Description du cas d’utilisation « Clôturer un ticket »
+
+Élément
+Identifiant
+Nom
+Acteur principal
+Objectif
+
+Précondition
+Postcondition
+
+Description
+UC-06
+Clôturer un ticket
+Responsable de projet
+Valider la résolution et clôturer définitivement le
+ticket.
+Le ticket possède le statut RESOLVED.
+Le ticket passe à l’état CLOSED.
+
+Scénario nominal
+
+1. Le responsable consulte les tickets résolus.
+
+2. Le responsable sélectionne un ticket.
+
+3. Le responsable consulte la résolution proposée.
+
+4. Le responsable valide la résolution.
+
+5. Le responsable sélectionne l’action « Clôturer ».
+
+6. Le système vérifie que le ticket est dans l’état RESOLVED.
+
+7. Le système modifie le statut en CLOSED.
+
+8. Le système enregistre la date de clôture.
+
+9. Le système ajoute l’opération à l’historique.
+
+10. Le système confirme la clôture du ticket.
+
+Scénarios alternatifs
+
+— Si le ticket n’est pas résolu, la clôture est refusée.
+
+— Si la résolution n’est pas satisfaisante, le responsable peut refuser la clôture.
+
+— Si l’utilisateur ne possède pas les permissions nécessaires, l’opération est refusée.
+
+10.6.7 UC-07 : Rouvrir un ticket
+
+Table 10.14 – Description du cas d’utilisation « Rouvrir un ticket »
+
+Élément
+Identifiant
+Nom
+Acteur principal
+Acteur secondaire
+Objectif
+
+Précondition
+
+Postcondition
+
+Description
+UC-07
+Rouvrir un ticket
+Responsable de projet
+Rapporteur
+Reprendre le traitement d’un ticket dont la réso-
+lution n’est pas satisfaisante.
+Le ticket est résolu ou clôturé selon les permissions
+définies.
+Le ticket passe à l’état REOPENED.
+
+75
+
+Chapitre 10. Spécification des besoins fonctionnels10.7. Gestion des utilisateurs et des rôles
+
+Scénario nominal
+
+1. L’utilisateur consulte un ticket résolu ou clôturé.
+
+2. L’utilisateur constate que le problème persiste ou réapparaît.
+
+3. L’utilisateur sélectionne l’action « Rouvrir ».
+
+4. L’utilisateur indique la raison de la réouverture.
+
+5. Le système vérifie les permissions de l’utilisateur.
+
+6. Le système modifie le statut du ticket en REOPENED.
+
+7. Le système enregistre l’opération dans l’historique.
+
+8. Le système notifie les utilisateurs concernés.
+
+9. Le ticket peut être réaffecté pour un nouveau traitement.
+
+Scénarios alternatifs
+
+— Si l’utilisateur ne possède pas les permissions nécessaires, la réouverture est refusée.
+
+— Si aucune raison n’est fournie, le système demande une justification.
+
+— Si le ticket est définitivement archivé, sa réouverture peut être interdite.
+
+10.6.8 UC-08 : Consulter l’historique d’un ticket
+
+Table 10.15 – Description du cas d’utilisation « Consulter l’historique d’un ticket »
+
+Élément
+Identifiant
+Nom
+Acteur principal
+Objectif
+
+Précondition
+
+Postcondition
+
+Description
+UC-08
+Consulter l’historique d’un ticket
+Utilisateur autorisé
+Consulter l’ensemble des modifications effectuées
+sur un ticket.
+Le ticket existe et l’utilisateur possède les droits
+d’accès.
+L’historique du ticket est affiché.
+
+Scénario nominal
+
+1. L’utilisateur consulte un ticket.
+
+2. L’utilisateur accède à l’onglet « Historique ».
+
+3. Le système récupère les modifications enregistrées.
+
+4. Le système affiche les changements dans l’ordre chronologique.
+
+5. L’utilisateur consulte les anciennes et nouvelles valeurs.
+
+10.7 Gestion des utilisateurs et des rôles
+
+La gestion des utilisateurs constitue une fonctionnalité essentielle de la plateforme Mantis TT.
+Elle permet à l’administrateur de gérer les comptes utilisateurs et de contrôler les droits
+d’accès aux différentes fonctionnalités du système.
+
+76
+
+Chapitre 10. Spécification des besoins fonctionnels10.7. Gestion des utilisateurs et des rôles
+
+L’administration des accès repose sur un système de rôles permettant d’attribuer des
+permissions adaptées aux responsabilités de chaque utilisateur.
+
+Figure 10.3 – Diagramme de cas d’utilisation de la gestion des utilisateurs et des rôles
+
+10.7.1 UC-09 : Créer un utilisateur
+
+Table 10.16 – Description du cas d’utilisation « Créer un utilisateur »
+
+Élément
+Identifiant
+Nom
+Acteur principal
+Objectif
+
+Précondition
+
+Postcondition
+
+Description
+UC-09
+Créer un utilisateur
+Administrateur
+Créer un nouveau compte utilisateur dans la pla-
+teforme.
+L’administrateur est authentifié et possède les
+droits nécessaires.
+Le compte utilisateur est créé et associé à un rôle.
+
+77
+
+Chapitre 10. Spécification des besoins fonctionnels10.7. Gestion des utilisateurs et des rôles
+
+Scénario nominal
+
+1. L’administrateur accède à la gestion des utilisateurs.
+
+2. L’administrateur sélectionne l’option de création.
+
+3. Le système affiche le formulaire de création.
+
+4. L’administrateur saisit les informations de l’utilisateur.
+
+5. L’administrateur sélectionne le rôle de l’utilisateur.
+
+6. L’administrateur valide le formulaire.
+
+7. Le système vérifie les informations saisies.
+
+8. Le système vérifie que l’adresse électronique n’est pas déjà utilisée.
+
+9. Le système crée le compte utilisateur.
+
+10. Le système associe le rôle sélectionné.
+
+11. Le système confirme la création du compte.
+
+Scénarios alternatifs
+
+— Si l’adresse électronique existe déjà, la création est refusée.
+
+— Si une information obligatoire est absente, le système affiche une erreur.
+
+— Si l’administrateur ne possède pas les permissions nécessaires, l’opération est refusée.
+
+10.7.2 UC-10 : Modifier un utilisateur
+
+Table 10.17 – Description du cas d’utilisation « Modifier un utilisateur »
+
+Élément
+Identifiant
+Nom
+Acteur principal
+Objectif
+
+Précondition
+Postcondition
+
+Description
+UC-10
+Modifier un utilisateur
+Administrateur
+Mettre à jour les informations d’un compte utili-
+sateur.
+L’utilisateur existe.
+Les nouvelles informations sont enregistrées.
+
+Scénario nominal
+
+1. L’administrateur consulte la liste des utilisateurs.
+
+2. L’administrateur sélectionne un utilisateur.
+
+3. Le système affiche ses informations.
+
+4. L’administrateur modifie les informations souhaitées.
+
+5. L’administrateur valide les modifications.
+
+6. Le système vérifie les données.
+
+7. Le système enregistre les modifications.
+
+8. Le système confirme la mise à jour.
+
+78
+
+Chapitre 10. Spécification des besoins fonctionnels10.7. Gestion des utilisateurs et des rôles
+
+10.7.3 UC-11 : Désactiver un utilisateur
+
+Table 10.18 – Description du cas d’utilisation « Désactiver un utilisateur »
+
+Élément
+Identifiant
+Nom
+Acteur principal
+Objectif
+
+Précondition
+Postcondition
+
+Description
+UC-11
+Désactiver un utilisateur
+Administrateur
+Empêcher temporairement un utilisateur d’accé-
+der à la plateforme.
+Le compte utilisateur existe et est actif.
+Le compte passe à l’état INACTIVE.
+
+Scénario nominal
+
+1. L’administrateur consulte la liste des utilisateurs.
+
+2. L’administrateur sélectionne un utilisateur actif.
+
+3. L’administrateur sélectionne l’action de désactivation.
+
+4. Le système demande une confirmation.
+
+5. L’administrateur confirme l’opération.
+
+6. Le système désactive le compte.
+
+7. Le système empêche toute nouvelle authentification de cet utilisateur.
+
+8. Le système confirme la désactivation.
+
+10.7.4 UC-12 : Attribuer un rôle
+
+Table 10.19 – Description du cas d’utilisation « Attribuer un rôle »
+
+Élément
+Identifiant
+Nom
+Acteur principal
+Objectif
+
+Précondition
+Postcondition
+
+Description
+UC-12
+Attribuer un rôle
+Administrateur
+Définir les responsabilités et les droits d’accès d’un
+utilisateur.
+L’utilisateur et le rôle existent.
+Le rôle est associé à l’utilisateur.
+
+Scénario nominal
+
+1. L’administrateur sélectionne un utilisateur.
+
+2. Le système affiche les rôles disponibles.
+
+3. L’administrateur sélectionne un ou plusieurs rôles.
+
+4. L’administrateur confirme l’opération.
+
+5. Le système vérifie les droits de l’administrateur.
+
+6. Le système associe le rôle à l’utilisateur.
+
+7. Le système applique les permissions correspondantes.
+
+79
+
+Chapitre 10. Spécification des besoins fonctionnels10.8. Authentification et autorisation
+
+10.8 Authentification et autorisation
+
+La sécurité constitue une composante essentielle de la plateforme Mantis TT.
+L’accès aux fonctionnalités du système est contrôlé par un mécanisme d’authentification et
+d’autorisation.
+L’authentification permet de vérifier l’identité de l’utilisateur tandis que l’autorisation permet
+de contrôler les fonctionnalités auxquelles il peut accéder selon son rôle et ses permissions.
+
+Figure 10.4 – Diagramme de cas d’utilisation de l’authentification et de l’autorisation
+
+10.8.1 UC-13 : S’authentifier
+
+Table 10.20 – Description du cas d’utilisation « S’authentifier »
+
+Élément
+Identifiant
+Nom
+Acteur principal
+Objectif
+
+Précondition
+Postcondition
+
+Description
+UC-13
+S’authentifier
+Utilisateur
+Permettre à un utilisateur d’accéder à la plate-
+forme de manière sécurisée.
+L’utilisateur possède un compte actif.
+Une session authentifiée est créée.
+
+Scénario nominal
+
+1. L’utilisateur accède à la page de connexion.
+
+2. Le système affiche le formulaire d’authentification.
+
+3. L’utilisateur saisit son identifiant et son mot de passe.
+
+80
+
+Chapitre 10. Spécification des besoins fonctionnels10.8. Authentification et autorisation
+
+4. L’utilisateur valide le formulaire.
+5. Le système vérifie les informations fournies.
+6. Le système vérifie que le compte est actif.
+7. Le système authentifie l’utilisateur.
+8. Le système récupère ses rôles et ses permissions.
+9. Le système crée une session sécurisée.
+10. L’utilisateur est redirigé vers son espace de travail.
+
+Scénarios alternatifs
+
+— Si l’identifiant est incorrect, l’authentification est refusée.
+— Si le mot de passe est incorrect, l’authentification est refusée.
+— Si le compte est désactivé, l’accès est refusé.
+— Après plusieurs tentatives échouées, le système peut appliquer une politique de
+
+protection.
+
+10.8.2 UC-14 : Se déconnecter
+
+Table 10.21 – Description du cas d’utilisation « Se déconnecter »
+
+Élément
+Identifiant
+Nom
+Acteur principal
+Objectif
+Précondition
+Postcondition
+
+Description
+UC-14
+Se déconnecter
+Utilisateur authentifié
+Mettre fin à la session de l’utilisateur.
+L’utilisateur possède une session active.
+La session est invalidée.
+
+Scénario nominal
+
+1. L’utilisateur sélectionne l’option de déconnexion.
+2. Le système invalide la session active.
+3. Le système supprime ou invalide le mécanisme d’authentification utilisé.
+4. Le système redirige l’utilisateur vers la page de connexion.
+
+10.8.3 UC-15 : Vérifier les permissions
+
+Table 10.22 – Description du cas d’utilisation « Vérifier les permissions »
+
+Élément
+Identifiant
+Nom
+Acteur principal
+Objectif
+
+Précondition
+Postcondition
+
+Description
+UC-15
+Vérifier les permissions
+Système
+Vérifier que l’utilisateur est autorisé à effectuer une
+opération.
+Une demande d’accès à une ressource est effectuée.
+L’accès est autorisé ou refusé.
+
+81
+
+Chapitre 10. Spécification des besoins fonctionnels
+
+10.9. Gestion des projets
+
+Scénario nominal
+
+1. L’utilisateur demande l’accès à une fonctionnalité.
+
+2. Le système identifie l’utilisateur.
+
+3. Le système récupère ses rôles et ses permissions.
+
+4. Le système compare les permissions avec l’opération demandée.
+
+5. Si l’autorisation est suffisante, l’accès est accordé.
+
+6. L’utilisateur peut effectuer l’opération demandée.
+
+10.8.4 Règles de sécurité
+
+La plateforme Mantis TT doit respecter les règles de sécurité suivantes :
+
+— L’accès aux fonctionnalités protégées nécessite une authentification.
+
+— Les mots de passe doivent être stockés sous une forme sécurisée.
+
+— Les permissions doivent être contrôlées côté serveur.
+
+— Un utilisateur ne doit accéder qu’aux ressources autorisées.
+
+— Les opérations sensibles doivent être enregistrées dans l’historique.
+
+— Les comptes désactivés ne doivent pas pouvoir s’authentifier.
+
+— Les sessions doivent être protégées contre les accès non autorisés.
+
+10.9 Gestion des projets
+
+La gestion des projets permet d’organiser les activités de la plateforme Mantis TT.
+Chaque ticket est associé à un projet. Les membres d’un projet disposent de droits et de
+responsabilités définis selon leur rôle.
+Le responsable de projet assure notamment la gestion des membres, le suivi des tickets et
+l’organisation générale du projet.
+
+82
+
+Chapitre 10. Spécification des besoins fonctionnels
+
+10.9. Gestion des projets
+
+Figure 10.5 – Diagramme de cas d’utilisation de la gestion des projets
+
+10.9.1 UC-16 : Créer un projet
+
+Table 10.23 – Description du cas d’utilisation « Créer un projet »
+
+Élément
+Identifiant
+Nom
+Acteur principal
+Objectif
+Précondition
+Postcondition
+
+Description
+UC-16
+Créer un projet
+Administrateur / Responsable de projet
+Créer un nouvel espace de gestion des tickets.
+L’acteur possède les permissions nécessaires.
+Le projet est créé et disponible dans la plateforme.
+
+Scénario nominal
+
+1. L’acteur accède à la gestion des projets.
+
+2. L’acteur sélectionne l’option de création d’un projet.
+
+3. Le système affiche le formulaire de création.
+
+4. L’acteur saisit le nom du projet.
+
+5. L’acteur saisit la description du projet.
+
+6. L’acteur définit les informations complémentaires.
+
+7. L’acteur valide le formulaire.
+
+8. Le système vérifie les données saisies.
+
+83
+
+Chapitre 10. Spécification des besoins fonctionnels
+
+10.9. Gestion des projets
+
+9. Le système crée le projet.
+
+10. Le système confirme la création du projet.
+
+10.9.2 UC-17 : Modifier un projet
+
+Table 10.24 – Description du cas d’utilisation « Modifier un projet »
+
+Élément
+Identifiant
+Nom
+Acteur principal
+Objectif
+Précondition
+
+Postcondition
+
+Description
+UC-17
+Modifier un projet
+Administrateur / Responsable de projet
+Mettre à jour les informations d’un projet existant.
+Le projet existe et l’acteur possède les permissions
+nécessaires.
+Les modifications sont enregistrées.
+
+Scénario nominal
+
+1. L’acteur consulte la liste des projets.
+
+2. L’acteur sélectionne un projet.
+
+3. Le système affiche les informations du projet.
+
+4. L’acteur modifie les informations souhaitées.
+
+5. L’acteur valide les modifications.
+
+6. Le système vérifie les données.
+
+7. Le système enregistre les modifications.
+
+8. Le système confirme la mise à jour.
+
+10.9.3 UC-18 : Gérer les membres d’un projet
+
+Table 10.25 – Description du cas d’utilisation « Gérer les membres d’un projet »
+
+Élément
+Identifiant
+Nom
+Acteur principal
+Objectif
+Précondition
+
+Postcondition
+
+Description
+UC-18
+Gérer les membres d’un projet
+Responsable de projet
+Ajouter ou retirer des utilisateurs d’un projet.
+Le projet existe et l’acteur possède les permissions
+nécessaires.
+La composition de l’équipe du projet est mise à
+jour.
+
+Scénario nominal
+
+1. Le responsable accède à un projet.
+
+2. Le système affiche la liste des membres actuels.
+
+3. Le responsable sélectionne l’action souhaitée.
+
+84
+
+Chapitre 10. Spécification des besoins fonctionnels10.10. Collaboration autour des tickets
+
+4. Le responsable sélectionne un utilisateur.
+
+5. Le responsable confirme l’ajout ou le retrait.
+
+6. Le système vérifie les permissions.
+
+7. Le système met à jour les membres du projet.
+
+8. Le système confirme l’opération.
+
+10.9.4 UC-19 : Archiver un projet
+
+Table 10.26 – Description du cas d’utilisation « Archiver un projet »
+
+Élément
+Identifiant
+Nom
+Acteur principal
+Objectif
+
+Précondition
+Postcondition
+
+Description
+UC-19
+Archiver un projet
+Administrateur / Responsable de projet
+Retirer un projet actif de l’utilisation courante
+tout en conservant ses données.
+Le projet existe et l’acteur est autorisé.
+Le projet est marqué comme archivé.
+
+Scénario nominal
+
+1. L’acteur consulte la liste des projets.
+
+2. L’acteur sélectionne le projet concerné.
+
+3. L’acteur choisit l’option d’archivage.
+
+4. Le système demande une confirmation.
+
+5. L’acteur confirme l’opération.
+
+6. Le système marque le projet comme archivé.
+
+7. Les données et les tickets associés sont conservés.
+
+8. Le système confirme l’archivage.
+
+10.10 Collaboration autour des tickets
+
+La collaboration constitue une fonctionnalité importante de la plateforme Mantis TT.
+Elle permet aux différents intervenants d’échanger des informations directement autour d’un
+ticket, de fournir des précisions complémentaires et de partager des fichiers utiles à la
+résolution du problème.
+Les échanges sont associés au ticket concerné afin de garantir la traçabilité des informations.
+
+85
+
+Chapitre 10. Spécification des besoins fonctionnels10.10. Collaboration autour des tickets
+
+Figure 10.6 – Diagramme de cas d’utilisation de la collaboration autour des tickets
+
+10.10.1 UC-20 : Ajouter un commentaire
+
+Table 10.27 – Description du cas d’utilisation « Ajouter un commentaire »
+
+Élément
+Identifiant
+Nom
+Acteur principal
+Objectif
+
+Précondition
+
+Postcondition
+
+Description
+UC-20
+Ajouter un commentaire
+Utilisateur autorisé
+Ajouter une information complémentaire à un ti-
+cket.
+Le ticket existe et l’utilisateur possède les droits
+nécessaires.
+Le commentaire est enregistré et associé au ticket.
+
+86
+
+Chapitre 10. Spécification des besoins fonctionnels10.10. Collaboration autour des tickets
+
+Scénario nominal
+
+1. L’utilisateur consulte un ticket.
+
+2. L’utilisateur accède à la zone des commentaires.
+
+3. L’utilisateur saisit son commentaire.
+
+4. L’utilisateur valide l’ajout.
+
+5. Le système vérifie le contenu saisi.
+
+6. Le système enregistre le commentaire.
+
+7. Le commentaire est associé au ticket.
+
+8. Le système affiche le commentaire dans la discussion.
+
+Scénarios alternatifs
+
+— Si le commentaire est vide, le système refuse l’enregistrement.
+
+— Si l’utilisateur ne possède pas les permissions nécessaires, l’opération est refusée.
+
+— En cas d’erreur technique, le commentaire n’est pas enregistré.
+
+10.10.2 UC-21 : Ajouter une pièce jointe
+
+Table 10.28 – Description du cas d’utilisation « Ajouter une pièce jointe »
+
+Élément
+Identifiant
+Nom
+Acteur principal
+Objectif
+
+Précondition
+Postcondition
+
+Description
+UC-21
+Ajouter une pièce jointe
+Utilisateur autorisé
+Joindre un fichier utile à l’analyse ou à la résolu-
+tion d’un ticket.
+Le ticket existe et l’utilisateur est autorisé.
+Le fichier est enregistré et associé au ticket.
+
+Scénario nominal
+
+1. L’utilisateur consulte un ticket.
+
+2. L’utilisateur sélectionne l’option d’ajout d’une pièce jointe.
+
+3. L’utilisateur sélectionne un fichier.
+
+4. Le système vérifie le format et la taille du fichier.
+
+5. Le système enregistre le fichier.
+
+6. Le système associe le fichier au ticket.
+
+7. Le système confirme l’ajout de la pièce jointe.
+
+87
+
+Chapitre 10. Spécification des besoins fonctionnels 10.11. Exigences non fonctionnelles
+
+10.10.3 UC-22 : Consulter les notifications
+
+Table 10.29 – Description du cas d’utilisation « Consulter les notifications »
+
+Élément
+Identifiant
+Nom
+Acteur principal
+Objectif
+
+Précondition
+Postcondition
+
+Description
+UC-22
+Consulter les notifications
+Utilisateur authentifié
+Informer l’utilisateur des événements importants
+concernant les tickets et les projets.
+L’utilisateur possède une session active.
+Les notifications disponibles sont affichées.
+
+— affectation d’un ticket ;
+
+— ajout d’un commentaire ;
+
+— modification du statut d’un ticket ;
+
+— résolution d’un ticket ;
+
+— réouverture d’un ticket ;
+
+— ajout d’un utilisateur à un projet ;
+
+— modification importante concernant un projet.
+
+10.11 Exigences non fonctionnelles
+
+Les exigences non fonctionnelles définissent les contraintes et les qualités attendues du
+système.
+Contrairement aux exigences fonctionnelles, qui décrivent les services proposés par la
+plateforme, les exigences non fonctionnelles définissent les propriétés générales que le système
+doit respecter, notamment en matière de sécurité, de performance, de disponibilité, de
+maintenabilité et d’évolutivité.
+Dans le cadre du projet Mantis TT, ces exigences sont particulièrement importantes en raison
+de l’utilisation de la plateforme dans un contexte professionnel.
+
+10.11.1 Sécurité
+
+La sécurité constitue une exigence prioritaire de la plateforme Mantis TT.
+Le système doit protéger les données des utilisateurs, des projets et des tickets contre les accès
+non autorisés.
+
+— L’accès aux fonctionnalités protégées doit nécessiter une authentification.
+
+— Les mots de passe ne doivent jamais être stockés en clair.
+
+— Les permissions doivent être vérifiées côté serveur.
+
+— Un utilisateur ne doit accéder qu’aux ressources autorisées.
+
+— Les comptes désactivés ne doivent pas pouvoir accéder à la plateforme.
+
+— Les opérations sensibles doivent être enregistrées dans un historique.
+
+— Les données échangées entre le client et le serveur doivent être protégées.
+
+— Les entrées utilisateur doivent être validées afin de limiter les risques d’injection.
+
+88
+
+Chapitre 10. Spécification des besoins fonctionnels 10.11. Exigences non fonctionnelles
+
+10.11.2 Performance
+
+La plateforme doit fournir des temps de réponse acceptables afin de garantir une utilisation
+fluide.
+Les principales exigences sont les suivantes :
+
+— Les opérations courantes doivent être exécutées dans un délai raisonnable.
+
+— La consultation des tickets doit rester performante même lorsque le nombre de tickets
+
+augmente.
+
+— Les recherches et les filtrages doivent être optimisés.
+
+— Les requêtes vers la base de données doivent être optimisées.
+
+— Le système doit éviter les traitements inutiles et répétitifs.
+
+10.11.3 Disponibilité
+
+La plateforme doit être disponible pour les utilisateurs autorisés pendant les périodes
+d’utilisation prévues.
+Les exigences sont les suivantes :
+
+— Le système doit pouvoir être démarré et arrêté de manière contrôlée.
+
+— Les erreurs d’un module ne doivent pas provoquer systématiquement l’arrêt de toute la
+
+plateforme.
+
+— Les mécanismes de journalisation doivent faciliter la détection des problèmes.
+
+— Les données doivent pouvoir être sauvegardées et restaurées.
+
+10.11.4 Maintenabilité
+
+La plateforme doit être conçue de manière à faciliter sa maintenance et son évolution.
+Les exigences sont les suivantes :
+
+— Le code source doit être organisé selon une architecture claire.
+
+— Les responsabilités doivent être séparées entre les différentes couches de l’application.
+
+— Les composants doivent être faiblement couplés.
+
+— Le code doit respecter des conventions de développement.
+
+— Les fonctionnalités doivent pouvoir être modifiées sans affecter inutilement les autres
+
+modules.
+
+— La documentation technique doit accompagner les composants importants.
+
+10.11.5 Évolutivité
+
+La plateforme doit pouvoir évoluer afin d’intégrer de nouvelles fonctionnalités dans le futur.
+Elle doit notamment permettre :
+
+— l’ajout de nouveaux modules fonctionnels ;
+
+— l’ajout de nouveaux rôles et permissions ;
+
+— l’intégration de nouvelles méthodes de notification ;
+
+— l’évolution de l’architecture technique ;
+
+— l’intégration avec des systèmes externes ;
+
+— l’augmentation progressive du nombre d’utilisateurs et de tickets.
+
+89
+
+Chapitre 10. Spécification des besoins fonctionnels 10.11. Exigences non fonctionnelles
+
+10.11.6 Traçabilité
+
+Le système doit permettre de retracer les principales actions effectuées sur les tickets et les
+projets.
+Les événements importants doivent notamment permettre d’identifier :
+
+— l’utilisateur ayant effectué l’action ;
+
+— la date et l’heure de l’action ;
+
+— la nature de l’opération effectuée ;
+
+— l’ancienne valeur, lorsque cela est nécessaire ;
+
+— la nouvelle valeur après modification.
+
+10.11.7 Déploiement et infrastructure
+
+La plateforme doit être conçue de manière à faciliter son déploiement dans différents
+environnements.
+Les exigences sont les suivantes :
+
+— L’application doit pouvoir être exécutée dans des conteneurs.
+
+— Les composants de l’application doivent être séparables selon leurs responsabilités.
+
+— La configuration doit pouvoir être adaptée selon l’environnement.
+
+— Le déploiement doit pouvoir être automatisé.
+
+— L’architecture doit pouvoir évoluer vers une infrastructure orchestrée par Kubernetes.
+
+— Les services doivent pouvoir être surveillés et redémarrés automatiquement lorsque cela
+
+est nécessaire.
+
+10.11.8 Compatibilité
+
+La plateforme doit être accessible depuis les principaux navigateurs modernes.
+Elle doit notamment être compatible avec :
+
+— Google Chrome ;
+
+— Microsoft Edge ;
+
+— Mozilla Firefox.
+
+L’interface doit également être utilisable sur différentes tailles d’écran.
+
+90
+
+Chapitre 10. Spécification des besoins fonctionnels 10.11. Exigences non fonctionnelles
+
+Table 10.30 – Synthèse des exigences non fonctionnelles
+
+ID
+ENF-01
+
+Catégorie
+Sécurité
+
+ENF-02
+
+Sécurité
+
+ENF-03
+
+Performance
+
+ENF-04
+
+Maintenabilité
+
+ENF-05
+
+Évolutivité
+
+ENF-06
+
+Traçabilité
+
+ENF-07
+
+Déploiement
+
+ENF-08
+
+Infrastructure
+
+ENF-09
+
+Compatibilité
+
+Exigence
+L’accès aux fonctionnalités protégées
+doit être authentifié.
+Les permissions doivent être contrôlées
+côté serveur.
+Les opérations courantes doivent four-
+nir un temps de réponse acceptable.
+Le système doit respecter une architec-
+ture modulaire et claire.
+De nouveaux modules doivent pouvoir
+être intégrés.
+Les actions importantes doivent être
+enregistrées dans l’historique.
+L’application doit pouvoir être exécu-
+tée dans des conteneurs.
+L’architecture doit pouvoir évoluer vers
+Kubernetes.
+La plateforme doit être compatible avec
+les navigateurs modernes.
+
+10.12 Matrice de traçabilité des exigences
+
+La matrice de traçabilité permet d’assurer la correspondance entre les exigences du système,
+les fonctionnalités proposées et les cas d’utilisation associés.
+Elle permet également de vérifier que chaque exigence fonctionnelle ou non fonctionnelle est
+couverte par une fonctionnalité identifiable du système.
+
+Table 10.31 – Matrice de traçabilité des exigences fonctionnelles
+
+ID
+EF-01
+EF-02
+EF-03
+EF-04
+EF-05
+EF-06
+EF-07
+EF-08
+EF-09
+
+Cas d’utilisation
+
+Exigence
+Créer un ticket
+Consulter un ticket
+Modifier un ticket
+Affecter un ticket
+Résoudre un ticket
+Clôturer un ticket
+Rouvrir un ticket
+Consulter l’historique Traçabilité
+Créer un utilisateur
+
+Fonctionnalité
+Gestion des tickets UC-01
+Gestion des tickets UC-02
+Gestion des tickets UC-03
+Gestion des tickets UC-04
+Gestion des tickets UC-05
+Gestion des tickets UC-06
+Gestion des tickets UC-07
+UC-08
+UC-09
+
+Gestion des utilisa-
+teurs
+
+EF-10
+
+Modifier un utilisateur Gestion des utilisa-
+
+UC-10
+
+EF-11
+
+EF-12
+
+Désactiver un utilisa-
+teur
+Attribuer un rôle
+
+EF-13
+
+S’authentifier
+
+teurs
+Gestion des utilisa-
+teurs
+Gestion des utilisa-
+teurs
+Authentification
+
+UC-11
+
+UC-12
+
+UC-13
+
+91
+
+Chapitre 10. Spécification des besoins fonctionnels
+
+10.13. Priorisation des exigences
+
+ID
+EF-14
+EF-15
+
+EF-16
+EF-17
+EF-18
+EF-19
+EF-20
+
+EF-21
+
+EF-22
+
+les permis-
+
+Exigence
+Se déconnecter
+Vérifier
+sions
+Créer un projet
+Modifier un projet
+Gérer les membres
+Archiver un projet
+Ajouter un commen-
+taire
+Ajouter
+jointe
+Consulter les notifica-
+tions
+
+pièce
+
+une
+
+Fonctionnalité
+Authentification
+Autorisation
+
+Cas d’utilisation
+UC-14
+UC-15
+
+Gestion des projets UC-16
+Gestion des projets UC-17
+Gestion des projets UC-18
+Gestion des projets UC-19
+UC-20
+Collaboration
+
+Collaboration
+
+UC-21
+
+Notifications
+
+UC-22
+
+Table 10.32 – Matrice de traçabilité des exigences non fonctionnelles
+
+ID
+ENF-01
+
+Catégorie
+Sécurité
+
+ENF-02
+
+Sécurité
+
+ENF-03
+
+Sécurité
+
+ENF-04
+
+Performance
+
+ENF-05
+
+Maintenabilité
+
+ENF-06
+
+Évolutivité
+
+ENF-07
+
+Traçabilité
+
+ENF-08
+
+Déploiement
+
+ENF-09
+
+Infrastructure
+
+ENF-10
+
+Compatibilité
+
+Exigence
+L’accès aux fonctionnalités protégées
+doit nécessiter une authentification.
+Les permissions doivent être vérifiées
+côté serveur.
+Les mots de passe doivent être stockés
+de manière sécurisée.
+Les opérations courantes doivent offrir
+un temps de réponse acceptable.
+L’architecture doit être modulaire et
+clairement structurée.
+De nouveaux modules doivent pouvoir
+être ajoutés.
+Les actions importantes doivent être
+enregistrées.
+L’application doit pouvoir être exécu-
+tée dans des conteneurs.
+L’architecture doit pouvoir évoluer vers
+Kubernetes.
+La plateforme doit être compatible avec
+les navigateurs modernes.
+
+10.13 Priorisation des exigences
+
+Afin de faciliter la planification et le développement de la plateforme, les exigences sont
+classées selon la méthode MoSCoW.
+
+92
+
+Chapitre 10. Spécification des besoins fonctionnels
+
+10.14. Périmètre du projet
+
+Table 10.33 – Priorisation des exigences selon la méthode MoSCoW
+
+Priorité
+Must Have
+
+Signification
+Indispensable
+
+Should Have
+
+Importante
+
+Could Have
+
+Souhaitable
+
+Exemples
+Authentification, création et ges-
+tion des tickets, gestion des pro-
+jets.
+Notifications, historique détaillé,
+gestion avancée des permissions.
+Tableaux de bord avancés, statis-
+tiques, recherche intelligente.
+
+Won’t Have
+
+Hors première version Fonctionnalités
+
+prioritaires pour
+version.
+
+avancées
+
+non
+la première
+
+10.14 Périmètre du projet
+
+Le périmètre du projet définit les fonctionnalités prises en compte dans la première version de
+la plateforme Mantis TT.
+
+10.14.1 Fonctionnalités incluses
+
+— Authentification et gestion des accès ;
+
+— gestion des utilisateurs et des rôles ;
+
+— création et gestion des projets ;
+
+— création et suivi des tickets ;
+
+— affectation des tickets ;
+
+— changement du statut des tickets ;
+
+— commentaires et pièces jointes ;
+
+— historique des modifications ;
+
+— notifications ;
+
+— déploiement conteneurisé.
+
+10.14.2 Fonctionnalités hors périmètre initial
+
+Les fonctionnalités suivantes ne sont pas prioritaires dans la première version :
+
+— intégration avec des systèmes externes complexes ;
+
+— intelligence artificielle avancée ;
+
+— application mobile native ;
+
+— analyse prédictive ;
+
+— automatisation complète des processus DevOps.
+
+10.15 Critères d’acceptation
+
+Les critères d’acceptation permettent de définir les conditions nécessaires pour considérer une
+fonctionnalité comme correctement réalisée.
+
+93
+
+Chapitre 10. Spécification des besoins fonctionnels
+
+10.16. Conclusion
+
+Chaque fonctionnalité doit être vérifiable à travers un résultat observable et mesurable.
+
+Table 10.34 – Critères d’acceptation des principales fonctionnalités
+
+ID
+CA-01
+
+Fonctionnalité
+Authentification
+
+CA-02
+
+Authentification
+
+CA-03
+
+Création d’un ticket
+
+CA-04
+
+CA-05
+
+CA-06
+
+Consultation d’un ti-
+cket
+Modification d’un ti-
+cket
+Affectation
+
+CA-07
+
+Commentaire
+
+CA-08
+
+Pièce jointe
+
+CA-09
+
+Historique
+
+CA-10
+
+Gestion des projets
+
+CA-11
+
+Gestion des rôles
+
+CA-12
+
+Notifications
+
+Critère d’acceptation
+Un utilisateur possédant des identi-
+fiants valides peut accéder à la plate-
+forme.
+Un utilisateur possédant des identi-
+fiants invalides ne peut pas accéder à
+la plateforme.
+Un utilisateur autorisé peut créer un ti-
+cket contenant les informations obliga-
+toires.
+Un utilisateur autorisé peut consulter
+les informations d’un ticket.
+Les modifications apportées à un ticket
+sont enregistrées.
+Un ticket peut être affecté à un utilisa-
+teur autorisé.
+Un utilisateur autorisé peut ajouter un
+commentaire à un ticket.
+Un fichier valide peut être associé à un
+ticket.
+Les modifications importantes d’un ti-
+cket sont traçables.
+Un utilisateur autorisé peut créer et gé-
+rer un projet.
+Les permissions sont appliquées selon le
+rôle de l’utilisateur.
+L’utilisateur peut consulter les événe-
+ments qui le concernent.
+
+10.15.1 Validation des exigences non fonctionnelles
+
+Les exigences non fonctionnelles sont vérifiées à travers des contrôles techniques et des tests
+spécifiques.
+
+— La sécurité est vérifiée par des tests d’authentification et d’autorisation.
+— La performance est évaluée à travers des tests de temps de réponse.
+— La maintenabilité est vérifiée par l’analyse de la structure du code.
+— La traçabilité est vérifiée par la consultation de l’historique des actions.
+— Le déploiement est vérifié à travers l’exécution de l’application dans un environnement
+
+conteneurisé.
+
+— L’évolutivité est évaluée à travers la modularité de l’architecture.
+
+10.16 Conclusion
+
+Ce cahier des charges a permis de définir de manière structurée les besoins fonctionnels et non
+fonctionnels de la plateforme Mantis TT.
+
+94
+
+Chapitre 10. Spécification des besoins fonctionnels
+
+10.16. Conclusion
+
+L’analyse a permis d’identifier les principaux acteurs du système, les fonctionnalités attendues,
+les règles de sécurité ainsi que les contraintes techniques et organisationnelles du projet.
+La plateforme devra permettre la gestion centralisée des projets, des utilisateurs et des tickets
+tout en garantissant la traçabilité des opérations et la sécurité des accès.
+Les exigences définies constituent une base de référence pour les phases suivantes du projet,
+notamment la conception architecturale, la conception détaillée, l’implémentation et les tests.
+La séparation entre les besoins fonctionnels et les contraintes non fonctionnelles permet
+également de garantir une meilleure maîtrise de l’évolution future de la solution.
+
+95
+
+Chapitre 11
+
+Conception technique
+
+11.1
+
+Introduction
+
+Après avoir identifié les besoins fonctionnels et non fonctionnels de la plateforme Mantis TT,
+cette partie présente la conception technique de la solution proposée.
+L’objectif de cette phase est de transformer les exigences identifiées précédemment en une
+architecture technique cohérente, modulaire et évolutive.
+La conception porte notamment sur l’architecture globale du système, l’organisation des
+différents composants, les technologies utilisées ainsi que les interactions entre les différentes
+parties de la plateforme.
+
+11.2 Architecture logique
+
+L’architecture logique de la plateforme Mantis TT repose sur une séparation claire entre
+l’interface utilisateur, la logique métier et la persistance des données.
+Cette séparation permet de réduire le couplage entre les différentes parties de l’application et
+facilite la maintenance ainsi que l’évolution future de la solution.
+La plateforme est organisée autour des principales couches suivantes :
+
+— la couche de présentation ;
+
+— la couche de contrôle ;
+
+— la couche métier ;
+
+— la couche d’accès aux données ;
+
+— la couche de persistance.
+
+11.2.1 Architecture en couches
+
+La plateforme Mantis TT adopte une architecture en couches permettant de séparer les
+responsabilités des différents composants.
+
+Couche de présentation
+
+Cette couche est responsable de l’interface utilisateur et de l’interaction avec les utilisateurs.
+Elle permet notamment :
+
+— l’affichage des projets ;
+
+— la consultation des tickets ;
+
+— la création et la modification des tickets ;
+
+96
+
+Chapitre 11. Conception technique
+
+11.3. Choix technologiques
+
+— l’affichage des notifications ;
+
+— la gestion des interactions utilisateur.
+
+Couche de contrôle
+
+Cette couche expose les services de la plateforme à travers des API REST.
+Elle reçoit les requêtes provenant du frontend et les transmet aux services métier appropriés.
+
+Couche métier
+
+Cette couche contient les règles métier de l’application.
+Elle est responsable notamment de :
+
+— la gestion du cycle de vie des tickets ;
+
+— la vérification des permissions ;
+
+— la gestion des projets ;
+
+— la gestion des utilisateurs ;
+
+— la génération des notifications.
+
+Couche d’accès aux données
+
+Cette couche assure l’interaction avec la base de données.
+Elle permet la création, la lecture, la modification et la suppression des données persistées.
+
+Couche de persistance
+
+Cette couche correspond à la base de données PostgreSQL qui assure le stockage durable des
+informations du système.
+
+11.3 Choix technologiques
+
+Les technologies ont été sélectionnées en fonction des besoins du projet, des exigences de
+maintenabilité et de l’objectif d’obtenir une architecture moderne et évolutive.
+
+97
+
+Chapitre 11. Conception technique
+
+11.3. Choix technologiques
+
+Table 11.1 – Technologies utilisées
+
+Composant
+Frontend
+
+Technologie
+Angular
+
+Backend
+
+Spring Boot
+
+Langage backend
+
+Java
+
+Base de données
+ORM
+Sécurité
+
+PostgreSQL
+Spring Data JPA
+Spring Security
+
+Conteneurisation
+
+Docker
+
+Orchestration
+
+Kubernetes
+
+Gestion de versions
+
+Git
+
+Rôle
+Développement de l’inter-
+face utilisateur
+Développement des services
+REST et de la logique mé-
+tier
+Implémentation de la lo-
+gique applicative
+Stockage des données
+Accès aux données
+Authentification et autori-
+sation
+Isolation et déploiement des
+composants
+Évolution future vers une
+infrastructure orchestrée
+Gestion du code source
+
+11.3.1 Principaux composants de la solution
+
+La plateforme Mantis TT est composée des principaux éléments suivants :
+
+— Frontend Web : interface permettant aux utilisateurs d’interagir avec la plateforme ;
+
+— API REST : interface de communication entre le frontend et le backend ;
+
+— Backend applicatif : responsable de la logique métier et de l’exécution des
+
+traitements ;
+
+— Module de sécurité : responsable de l’authentification et du contrôle des permissions ;
+
+— Base de données : responsable de la persistance des informations ;
+
+— Infrastructure de déploiement : responsable de l’exécution et du déploiement des
+
+différents composants.
+
+98
+
+Chapitre 11. Conception technique
+
+11.4. Architecture en couches
+
+Figure 11.1 – Architecture logique de la plateforme Mantis TT
+
+11.3.2 Description de l’architecture logique
+
+L’utilisateur interagit avec la plateforme à travers l’application web développée avec Angular.
+Les requêtes provenant de l’interface utilisateur sont transmises au backend à travers une API
+REST utilisant le format JSON.
+L’API REST constitue le point d’entrée des différentes fonctionnalités de la plateforme. Elle
+transmet les requêtes aux services applicatifs correspondants.
+Les services applicatifs contiennent la logique métier de la solution. Ils sont organisés selon les
+principaux domaines fonctionnels de la plateforme, notamment l’authentification, les
+utilisateurs, les projets, les tickets, la collaboration et les notifications.
+L’accès aux données est assuré par une couche de repositories utilisant Spring Data JPA.
+Cette couche permet d’abstraire les opérations d’accès à la base de données PostgreSQL.
+Cette organisation permet de séparer clairement les responsabilités et d’améliorer la
+maintenabilité de la solution.
+
+11.4 Architecture en couches
+
+La plateforme Mantis TT adopte une architecture en couches afin de séparer les différentes
+responsabilités de l’application.
+Chaque couche possède un rôle spécifique et communique principalement avec la couche
+immédiatement inférieure. Cette organisation permet de réduire le couplage entre les
+composants, de faciliter la maintenance et de favoriser l’évolution du système.
+
+11.4.1 Couche de présentation
+
+La couche de présentation correspond à l’application web développée avec Angular.
+Elle est responsable de l’interaction avec l’utilisateur et de l’affichage des informations.
+Cette couche comprend notamment :
+
+— les composants d’interface utilisateur ;
+
+99
+
+Chapitre 11. Conception technique
+
+11.4. Architecture en couches
+
+— les formulaires ;
+— les tableaux de bord ;
+— les pages de gestion des tickets ;
+— les pages de gestion des projets ;
+— les services de communication avec l’API REST.
+
+La couche de présentation ne contient pas les règles métier principales. Elle transmet les
+actions de l’utilisateur au backend et affiche les résultats retournés par celui-ci.
+
+11.4.2 Couche de contrôle
+
+La couche de contrôle constitue le point d’entrée des requêtes provenant du frontend.
+Elle est implémentée à l’aide des contrôleurs REST de Spring Boot.
+Les contrôleurs sont responsables de :
+
+— recevoir les requêtes HTTP ;
+— vérifier les paramètres reçus ;
+— appeler les services métier appropriés ;
+— retourner les réponses au frontend.
+
+Les contrôleurs ne doivent pas contenir la logique métier principale. Cette responsabilité est
+déléguée à la couche des services.
+
+11.4.3 Couche métier
+
+La couche métier contient les règles de gestion de la plateforme.
+Elle est implémentée à travers des services applicatifs.
+Cette couche est notamment responsable de :
+
+— la gestion du cycle de vie des tickets ;
+— la vérification des règles métier ;
+— la gestion des utilisateurs ;
+— la gestion des projets ;
+— la gestion des rôles et des permissions ;
+— la génération des notifications.
+
+La séparation de la logique métier dans cette couche permet de rendre l’application plus
+facilement testable et maintenable.
+
+11.4.4 Couche d’accès aux données
+
+La couche d’accès aux données assure la communication entre l’application et la base de
+données.
+Elle repose sur Spring Data JPA et les repositories.
+Cette couche permet notamment :
+
+— de récupérer les données ;
+— de créer de nouveaux enregistrements ;
+— de modifier les données existantes ;
+— de supprimer les données lorsque cela est autorisé.
+
+Les opérations d’accès à la base de données sont ainsi séparées de la logique métier.
+
+100
+
+Chapitre 11. Conception technique
+
+11.4. Architecture en couches
+
+11.4.5 Couche de persistance
+
+La couche de persistance correspond à la base de données PostgreSQL.
+Elle assure le stockage durable des informations de la plateforme, notamment :
+
+— les utilisateurs ;
+
+— les rôles et les permissions ;
+
+— les projets ;
+
+— les tickets ;
+
+— les commentaires ;
+
+— les pièces jointes ;
+
+— les notifications ;
+
+— l’historique des opérations.
+
+101
+
+Chapitre 11. Conception technique
+
+11.4. Architecture en couches
+
+102
+
+Figure 11.2 – Architecture en couches de la plateforme Mantis TT
+
+Chapitre 11. Conception technique
+
+11.5. Structure logique du backend
+
+11.5 Structure logique du backend
+
+Le backend de la plateforme Mantis TT est organisé selon une architecture modulaire basée
+sur le principe de séparation des responsabilités.
+Une organisation indicative du backend est la suivante :
+
+src/
+
+main/
+
+java/
+
+com.mantis.tt/
+
+controller/
+service/
+repository/
+entity/
+dto/
+mapper/
+security/
+exception/
+config/
+
+— controller : expose les API REST ;
+
+— service : contient la logique métier ;
+
+— repository : assure l’accès aux données ;
+
+— entity : représente les entités persistées ;
+
+— dto : définit les objets échangés avec le frontend ;
+
+— mapper : assure la conversion entre les entités et les DTO ;
+
+— security : contient les mécanismes d’authentification et d’autorisation ;
+
+— exception : centralise la gestion des erreurs ;
+
+— config : contient les configurations de l’application.
+
+11.6 Choix technologiques
+
+Le choix des technologies constitue une étape importante de la conception de la plateforme
+Mantis TT.
+Les technologies ont été sélectionnées en fonction des besoins fonctionnels et non fonctionnels
+identifiés, ainsi que des objectifs de modularité, de sécurité, de maintenabilité et d’évolutivité
+du système.
+
+11.6.1 Backend : Spring Boot
+
+Spring Boot a été retenu pour le développement du backend de la plateforme.
+Ce framework permet de développer des applications Java robustes et modulaires tout en
+facilitant la configuration et le développement des services REST.
+Le choix de Spring Boot est également motivé par :
+
+— son architecture modulaire ;
+
+— son intégration avec Spring Security ;
+
+— son intégration avec Spring Data JPA ;
+
+103
+
+Chapitre 11. Conception technique
+
+11.6. Choix technologiques
+
+— sa capacité à développer des API REST ;
+
+— son adaptation aux architectures distribuées ;
+
+— sa compatibilité avec les environnements conteneurisés.
+
+11.6.2 Frontend : Angular
+
+Angular est utilisé pour développer l’interface web de la plateforme.
+Il permet de construire des applications web modernes basées sur une architecture par
+composants.
+Angular permet notamment :
+
+— la création d’interfaces modulaires ;
+
+— la réutilisation des composants ;
+
+— la communication avec les API REST ;
+
+— la gestion des formulaires ;
+
+— la gestion de la navigation entre les différentes pages.
+
+11.6.3 Base de données : PostgreSQL
+
+PostgreSQL est utilisé comme système de gestion de base de données relationnelle.
+Il permet de stocker les informations relatives aux utilisateurs, aux projets, aux tickets et aux
+différentes interactions de la plateforme.
+Le choix de PostgreSQL est motivé par :
+
+— sa robustesse ;
+
+— sa fiabilité ;
+
+— son respect des contraintes d’intégrité ;
+
+— sa compatibilité avec Spring Data JPA ;
+
+— sa capacité à gérer des volumes importants de données.
+
+11.6.4 Sécurité : Spring Security
+
+Spring Security est utilisé pour assurer la sécurité de l’application.
+Il permet de gérer :
+
+— l’authentification des utilisateurs ;
+
+— l’autorisation des accès ;
+
+— la gestion des rôles ;
+
+— la protection des ressources ;
+
+— la sécurisation des API.
+
+11.6.5 Accès aux données : Spring Data JPA
+
+Spring Data JPA est utilisé pour faciliter l’accès aux données persistées.
+Il permet de représenter les entités métier sous forme d’objets Java et de simplifier les
+opérations avec la base de données relationnelle.
+Cette technologie permet notamment de réduire le code nécessaire à l’implémentation des
+opérations CRUD.
+
+104
+
+Chapitre 11. Conception technique
+
+11.7. Synthèse des choix technologiques
+
+11.6.6 Conteneurisation : Docker
+
+Docker est utilisé pour faciliter l’exécution et le déploiement des différents composants de la
+plateforme.
+La conteneurisation permet d’isoler les composants de l’application et de garantir une plus
+grande cohérence entre les environnements de développement et de déploiement.
+Les principaux composants peuvent être exécutés dans des conteneurs distincts :
+
+— frontend ;
+— backend ;
+— base de données.
+
+11.6.7 Orchestration : Kubernetes
+
+L’architecture proposée est conçue de manière à pouvoir évoluer vers une infrastructure
+orchestrée par Kubernetes.
+Kubernetes pourrait permettre, dans une évolution future :
+
+— l’orchestration des conteneurs ;
+— la gestion de la disponibilité des services ;
+— la mise à l’échelle des composants ;
+— le redémarrage automatique des services ;
+— la gestion de plusieurs instances de l’application.
+
+Dans la première version du projet, Kubernetes constitue une perspective d’évolution de
+l’infrastructure plutôt qu’une dépendance obligatoire de l’application.
+
+11.7 Synthèse des choix technologiques
+
+Table 11.2 – Synthèse des technologies utilisées
+
+Composant
+Frontend
+
+Technologie
+Angular
+
+Backend
+
+Spring Boot
+
+Langage
+Base de données
+ORM
+Sécurité
+
+Java
+PostgreSQL
+Spring Data JPA
+Spring Security
+
+Conteneurisation
+
+Docker
+
+Orchestration future
+
+Kubernetes
+
+Gestion de versions
+
+Git
+
+Rôle
+Développement de l’inter-
+face utilisateur
+Développement de l’API et
+de la logique métier
+Implémentation du backend
+Persistance des données
+Accès aux données
+Authentification et autori-
+sation
+Déploiement des
+sants
+Gestion et orchestration des
+conteneurs
+Gestion du code source
+
+compo-
+
+11.8 Diagramme de composants
+
+Le diagramme de composants présente l’organisation des principaux composants logiciels de
+la plateforme Mantis TT ainsi que les relations entre eux.
+
+105
+
+Chapitre 11. Conception technique
+
+11.9. Diagramme de déploiement
+
+Il permet de représenter la structure technique de la solution et les échanges entre le frontend,
+le backend, les différents modules métier et la base de données.
+
+11.8.1 Description du diagramme de composants
+
+L’application web Angular constitue le point d’interaction principal avec les utilisateurs de la
+plateforme.
+Elle communique avec le backend Spring Boot à travers une API REST.
+L’API REST constitue le point d’accès aux différents modules fonctionnels de l’application.
+Elle permet notamment d’accéder aux fonctionnalités d’authentification, de gestion des
+utilisateurs, de gestion des projets, de gestion des tickets, de collaboration et de notifications.
+Les différents modules fonctionnels utilisent une couche commune d’accès aux données basée
+sur Spring Data JPA.
+Cette couche assure la communication avec la base de données PostgreSQL.
+La séparation des composants permet de garantir une meilleure organisation du système et
+facilite l’évolution indépendante des différents modules.
+
+Figure 11.3 – Diagramme de composants de la plateforme Mantis TT
+
+11.9 Diagramme de déploiement
+
+Le diagramme de déploiement décrit l’organisation physique de la plateforme Mantis TT ainsi
+que la répartition de ses différents composants dans l’environnement d’exécution.
+La solution est conçue pour être déployée dans un environnement conteneurisé. Cette
+approche permet d’isoler les différents composants de la plateforme et de faciliter leur
+déploiement dans différents environnements.
+L’architecture de déploiement comprend principalement le frontend web, le backend applicatif
+et la base de données.
+
+106
+
+Chapitre 11. Conception technique
+
+11.9. Diagramme de déploiement
+
+11.9.1 Description du déploiement
+
+L’utilisateur accède à la plateforme à travers un navigateur web.
+L’application frontend Angular est exécutée dans un conteneur dédié. Elle constitue l’interface
+visible par les utilisateurs et communique avec le backend à travers des requêtes HTTP.
+Le backend Spring Boot est exécuté dans un conteneur distinct. Il expose les API REST et
+assure l’exécution de la logique métier de la plateforme.
+La base de données PostgreSQL est également isolée dans un conteneur dédié. Elle assure la
+persistance des données de l’application.
+Cette séparation permet d’isoler les différents composants et de faciliter leur déploiement, leur
+maintenance et leur évolution.
+
+107
+
+Chapitre 11. Conception technique
+
+11.9. Diagramme de déploiement
+
+108
+
+Figure 11.4 – Diagramme de déploiement de la plateforme Mantis TT
+
+Chapitre 11. Conception technique
+
+11.10. Évolution vers une architecture orchestrée
+
+11.10 Évolution vers une architecture orchestrée
+
+L’architecture conteneurisée proposée constitue une base permettant une évolution future vers
+une infrastructure orchestrée par Kubernetes.
+Dans une architecture Kubernetes, les différents composants de la plateforme pourraient être
+déployés sous forme de services et de pods indépendants.
+Cette évolution permettrait notamment :
+
+— l’orchestration automatique des conteneurs ;
+
+— la mise à l’échelle des services ;
+
+— la gestion de la disponibilité des composants ;
+
+— le redémarrage automatique des instances défaillantes ;
+
+— la répartition de la charge ;
+
+— la gestion de plusieurs environnements de déploiement.
+
+Cette possibilité d’évolution renforce le caractère modulaire et évolutif de l’architecture
+proposée.
+
+11.11 Architecture cible avec Kubernetes
+
+L’architecture de la plateforme Mantis TT est conçue de manière à pouvoir évoluer d’une
+infrastructure conteneurisée vers une infrastructure orchestrée par Kubernetes.
+Cette évolution permet de répondre aux besoins futurs en matière de disponibilité, de
+scalabilité et de gestion automatisée des composants applicatifs.
+Dans cette architecture, les différents composants de la plateforme sont déployés sous forme
+de workloads Kubernetes indépendants.
+
+109
+
+Chapitre 11. Conception technique
+
+11.11. Architecture cible avec Kubernetes
+
+110
+
+Figure 11.5 – Architecture cible de Mantis TT basée sur Kubernetes
+
+Chapitre 11. Conception technique
+
+11.12. Conclusion
+
+11.11.1 Description de l’architecture Kubernetes
+
+L’utilisateur accède à la plateforme à travers un point d’entrée exposé par un Ingress
+Kubernetes.
+Le trafic est ensuite dirigé vers le service frontend qui permet d’accéder à l’application
+Angular.
+L’application frontend communique avec le backend Spring Boot à travers un service
+Kubernetes dédié.
+Le backend assure l’exécution de la logique métier et communique avec la base de données
+PostgreSQL.
+Les ConfigMaps permettent de stocker les paramètres de configuration non sensibles, tandis
+que les Secrets sont utilisés pour protéger les informations sensibles telles que les identifiants
+d’accès à la base de données.
+L’utilisation de Kubernetes permettrait également de faire évoluer indépendamment les
+différents composants de la plateforme et de bénéficier des mécanismes d’orchestration et de
+gestion de la disponibilité.
+
+11.12 Conclusion
+
+Ce chapitre a présenté la conception technique de la plateforme Mantis TT.
+L’architecture proposée repose sur une séparation claire entre les différentes responsabilités du
+système. L’utilisation d’une architecture en couches permet d’organiser les composants de
+manière modulaire et de faciliter la maintenance de la solution.
+L’architecture retenue s’appuie sur un frontend Angular, un backend Spring Boot et une base
+de données PostgreSQL. La communication entre les différentes parties de la plateforme est
+assurée par des API REST.
+Les diagrammes d’architecture, de composants et de déploiement ont permis de représenter
+les interactions entre les différents éléments de la solution.
+La conteneurisation avec Docker constitue une première approche de déploiement permettant
+d’isoler les composants de l’application. L’architecture a également été conçue de manière à
+permettre une évolution vers une infrastructure orchestrée par Kubernetes.
+Cette conception constitue ainsi la base technique nécessaire pour passer à la phase suivante
+du projet, consacrée à la réalisation et à l’implémentation de la plateforme Mantis TT.
+
+111
+
+Conclusion Générale
+
+112
+
+

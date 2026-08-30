@@ -1,0 +1,40 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: mantis-ingress
+  namespace: mantis-tt
+  labels:
+    app.kubernetes.io/part-of: mantis-tt
+  annotations:
+    # Use cert-manager for HTTPS (Let's Encrypt)
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "30m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+    nginx.ingress.kubernetes.io/proxy-connect-timeout: "60"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - mantis-tt.example.com
+      secretName: mantis-tls-cert
+  rules:
+    - host: mantis-tt.example.com
+      http:
+        paths:
+          # API requests => backend service
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: mantis-backend
+                port:
+                  number: 8080
+          # Everything else => frontend (SPA)
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: mantis-frontend
+                port:
+                  number: 80

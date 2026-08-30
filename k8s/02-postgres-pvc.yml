@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mantis-postgres-pvc
+  namespace: mantis-tt
+  labels:
+    app.kubernetes.io/name: postgres
+    app.kubernetes.io/part-of: mantis-tt
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  # storageClassName: default  # uncomment & customize if using a specific StorageClass

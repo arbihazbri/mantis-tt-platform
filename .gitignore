@@ -1,0 +1,201 @@
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+.classpath
+.project
+.settings/
+.gradle
+.factorypath
+
+# Build
+target/
+build/
+*.class
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+.mvn/wrapper/maven-wrapper.jar
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/extensions.xml
+
+# Java
+*.log
+*.ctxt
+*.mtj.tmp/
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Maven
+.m2/
+.mvn/
+
+# Package Files
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Virtual Machines
+.venv
+venv/
+ENV/
+env/
+.Python
+python-env/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+mantis_tt_db.mv.db
+mantis_tt_db.trace.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage
+coverage/
+.coverage
+htmlcov/
+.nyc_output
+
+# Docker
+docker-compose.override.yml
+.dockerignore
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node (if frontend in same repo)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# IDE Specific
+.vscode/settings.json
+.vscode/launch.json
+.vscode/extensions.json
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/dictionaries
+
+# Archives
+*.7z
+*.cab
+*.gz
+*.rar
+*.tar
+*.zip
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Misc
+.DS_Store
+*.swp
+*.swo
+*~
+.cache
+.parcel-cache
+.next
+out/
+dist/
+build/
+docs/_build/
+
+# IDE
+.vscode
+.idea
+*.sublime-project
+*.sublime-workspace
+
+# OS Specific
+.env.production.local
+.env.development.local
+.env.test.local
+
+# Maven Release
+release.properties
+pom.xml.releaseBackup
+pom.xml.tag
+pom.xml.versionsBackup
+
+# Gradle
+.gradle/
+build/
+
+# Package lock files
+package-lock.json
+yarn.lock
+
+# IntelliJ
+*.iml
+*.iws
+*.ipr
+out/
+
+# Netbeans
+nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# Mac
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+*~
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/

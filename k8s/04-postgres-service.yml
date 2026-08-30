@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mantis-postgres
+  namespace: mantis-tt
+  labels:
+    app.kubernetes.io/name: postgres
+    app.kubernetes.io/part-of: mantis-tt
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: postgres
+  ports:
+    - port: 5432
+      targetPort: 5432
+      protocol: TCP

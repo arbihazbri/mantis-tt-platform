@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mantis-config
+  namespace: mantis-tt
+  labels:
+    app.kubernetes.io/part-of: mantis-tt
+data:
+  SPRING_PROFILES_ACTIVE: "prod"
+  SPRING_DATASOURCE_URL: "jdbc:postgresql://mantis-postgres:5432/mantis_tt_db"
+  SPRING_DATASOURCE_DRIVER_CLASS_NAME: "org.postgresql.Driver"
+  SPRING_JPA_DATABASE_PLATFORM: "org.hibernate.dialect.PostgreSQLDialect"
+  SPRING_JPA_HIBERNATE_DDL_AUTO: "validate"
+  SERVER_PORT: "8080"
+  APP_JWT_EXPIRATION: "86400000"
+  # Nginx frontend custom settings
+  NGINX_CLIENT_MAX_BODY_SIZE: "30M"
