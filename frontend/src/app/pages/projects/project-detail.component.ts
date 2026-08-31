@@ -2,7 +2,17 @@ import { Component, OnInit, Input, CUSTOM_ELEMENTS_SCHEMA, inject, signal } from
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ApiService, Project, ProjectMemberDTO, CategoryDTO, VersionDTO, Ticket, DashboardStats, UserDTO } from '../../services/api.service';
+import {
+  ApiService,
+  Project,
+  ProjectMemberDTO,
+  CategoryDTO,
+  VersionDTO,
+  Ticket,
+  DashboardStats,
+  UserDTO,
+  RoleDTO
+} from '../../services/api.service';
 import { AuthService } from '../../services/auth.service';
 import { ToastService } from '../../services/toast.service';
 import { ConfirmDialogService } from '../../services/confirm-dialog.service';
@@ -311,11 +321,11 @@ export class RecentTicketsTableComponent {
                   </div>
                   <div>
                     <label class="text-sm font-medium text-slate-700 mb-1 block">Rôle dans le projet</label>
-                    <select [(ngModel)]="addMemberRole" name="r" class="w-full rounded-lg border-slate-300 px-4 py-2.5 border">
-                      <option value="DEVELOPER">Développeur</option>
-                      <option value="REPORTER">Signaleur</option>
-                      <option value="VIEWER">Lecteur</option>
-                      <option value="PROJECT_MANAGER">Chef de projet</option>
+                    <select [(ngModel)]="addMemberRoleId" name="r" class="w-full rounded-lg border-slate-300 px-4 py-2.5 border">
+                      <option [ngValue]="0">-- Choisir un rôle --</option>
+                      @for (r of allRoles(); track r.id) {
+                        <option [ngValue]="r.id">{{ r.name }}</option>
+                      }
                     </select>
                   </div>
                   <div class="flex justify-end gap-2 pt-2">
@@ -566,7 +576,8 @@ export class ProjectDetailComponent implements OnInit {
 
   addMemberOpen = false;
   addMemberUserId = 0;
-  addMemberRole = 'DEVELOPER';
+  addMemberRoleId = 0;
+  readonly allRoles = signal<RoleDTO[]>([]);
 
   categoryModalOpen = false;
   catForm: { id?: number; name: string; description: string; status: string; defaultAssigneeId: number }
@@ -582,6 +593,7 @@ export class ProjectDetailComponent implements OnInit {
       if (id) this.load(id);
     });
     this.api.getUsers().subscribe(u => this.allUsers.set(u));
+    this.api.getRoles().subscribe(r => this.allRoles.set(r));
   }
 
   load(id: number) {
@@ -629,11 +641,12 @@ export class ProjectDetailComponent implements OnInit {
   // Members
   submitAddMember() {
     const pid = this.project()?.id;
-    if (!pid || !this.addMemberUserId) return;
-    this.api.addProjectMember(pid, this.addMemberUserId, this.addMemberRole).subscribe({
+    if (!pid || !this.addMemberUserId || !this.addMemberRoleId) return;
+    this.api.addProjectMember(pid, this.addMemberUserId, this.addMemberRoleId).subscribe({
       next: () => {
         this.addMemberOpen = false;
         this.addMemberUserId = 0;
+        this.addMemberRoleId = 0;
         this.toast.success('Membre ajouté');
         this.loadProjectData(pid);
       }

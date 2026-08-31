@@ -34,8 +34,10 @@ import { ConfirmDialogService } from '../services/confirm-dialog.service';
             </button>
             <button (click)="svc.resolve(true)"
                     class="px-4 py-2 rounded-lg text-sm font-medium text-white shadow-sm transition"
-                    [class.bg-red-600 hover:bg-red-500]="opts?.danger"
-                    [class.bg-indigo-600 hover:bg-indigo-500]="!opts?.danger">
+                    [class.bg-red-600]="opts?.danger"
+                    [class.hover:bg-red-500]="opts?.danger"
+                    [class.bg-indigo-600]="!opts?.danger"
+                    [class.hover:bg-indigo-500]="!opts?.danger">
               {{ opts?.confirmText }}
             </button>
           </div>

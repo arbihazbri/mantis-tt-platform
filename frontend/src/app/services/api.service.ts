@@ -236,8 +236,8 @@ export class ApiService {
   getProjectMembers(projectId: number): Observable<ProjectMemberDTO[]> {
     return this.http.get<ProjectMemberDTO[]>(`${this.base}/projects/${projectId}/members`);
   }
-  addProjectMember(projectId: number, userId: number, roleName: string) {
-    return this.http.post<ProjectMemberDTO>(`${this.base}/projects/${projectId}/members`, { userId, roleName });
+  addProjectMember(projectId: number, userId: number, roleId: number) {
+    return this.http.post<ProjectMemberDTO>(`${this.base}/projects/${projectId}/members`, { userId, roleId });
   }
   removeProjectMember(projectId: number, userId: number) {
     return this.http.delete<void>(`${this.base}/projects/${projectId}/members/${userId}`);
@@ -408,7 +408,8 @@ export class ApiService {
     return this.http.post<void>(`${this.base}/auth/password-change`, { oldPassword: oldPass, newPassword: newPass });
   }
   activateUser(id: number, active = true) {
-    return this.http.post<UserDTO>(`${this.base}/users/${id}/activate`, { active });
+    const action = active ? 'activate' : 'deactivate';
+    return this.http.patch<UserDTO>(`${this.base}/users/${id}/${action}`, {});
   }
   assignRole(userId: number, roleName: string) {
     return this.http.post<UserDTO>(`${this.base}/users/${userId}/roles/${roleName}`, {});
