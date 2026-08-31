@@ -24,7 +24,7 @@ spec:
     spec:
       containers:
         - name: mantis-frontend
-          image: ghcr.io/your-org/mantis-tt-platform-frontend:latest
+          image: ghcr.io/arbihazbri/mantis-tt-platform-frontend:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 80

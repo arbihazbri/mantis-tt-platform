@@ -166,7 +166,6 @@ pom.xml.versionsBackup
 build/
 
 # Package lock files
-package-lock.json
 yarn.lock
 
 # IntelliJ
