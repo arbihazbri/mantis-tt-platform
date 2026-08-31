@@ -99,7 +99,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(authz -> {
                     authz.requestMatchers(
                             "/auth/**",
-                            "/actuator/health",
+                            "/actuator/health/**",
                             "/actuator/info",
                             "/swagger-ui.html",
                             "/swagger-ui/**",
