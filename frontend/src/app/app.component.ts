@@ -201,9 +201,7 @@ import { GlobalSpinnerComponent } from './components/global-spinner.component';
         <!-- Sidebar footer -->
         <div class="absolute bottom-0 left-0 right-0 p-4">
           <div class="sidebar-footer">
-            <div class="w-8 h-8 rounded-lg gradient-bg flex items-center justify-center text-white">
-              <i class="fa-solid fa-shield-halved text-xs"></i>
-            </div>
+            <img src="/images/mantis_logo.png" alt="Mantis TT" class="w-8 h-8 object-contain">
 
             <div class="min-w-0">
               <p class="text-xs font-semibold text-slate-700">
